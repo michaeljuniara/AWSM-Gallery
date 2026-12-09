@@ -54,6 +54,15 @@ body{
     color: white;
 }
 
+button{
+    /* background default warna biru*/
+    background-color: rgb(3, 112, 255);
+    border-radius: 0.87vw;
+    max-width: fit-content;
+    padding: 0.67vw;
+    color: white;
+}
+
 .red-button{
     /* background default warna biru*/
     background-color: rgb(223, 38, 38);
@@ -63,4 +72,73 @@ body{
     color: white;
 }
 
+/* common navbar */
+header{
+    display: flex;  
+    justify-content: space-between;
 
+    div:last-child{
+        display: flex;
+        background-color: red;
+        justify-self: flex-end;
+        align-items: center;
+        margin: 0;
+    }
+}
+
+#search-tools{
+    display: flex;
+    span{
+        display: flex;
+    }
+}
+
+/* reference    :   https://blog.devgenius.io/image-sizing-and-object-fit-in-css-bbb7938981d0
+                    https://www.youtube.com/watch?v=NscHRfuVRnQ
+                    https://albertwalicki.com/learn/solutions/how-to-fit-an-image-into-its-container
+                    slides PBW di IDE.
+                    */
+article{
+    box-shadow: 0px 0.3rem 0.5rem 0.2rem var(--shadow-color);
+    border-radius: 1rem;
+    background-color: white;
+    padding: 0;
+    display: flex;
+    width: 20vw;
+    height: 40vh;
+    a{
+        object-fit: cover;
+        width: inherit;
+        height: inherit;
+        padding: 0;
+        background-color: red;
+        margin: 0;
+        border-radius: 1rem;
+    }
+    img{
+        object-fit: cover;
+        padding: 0;
+        width: inherit;
+        height: inherit;
+        margin:0;
+        border-radius: 1rem;
+    }
+}
+
+.images-container{
+    display: flex;
+    width: 70vw;
+    background-color: white;
+    justify-self: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+footer{
+    justify-self: center;
+    position: sticky;
+}
+
+button{
+
+}
