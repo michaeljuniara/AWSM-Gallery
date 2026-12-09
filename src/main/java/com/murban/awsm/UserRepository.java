@@ -34,6 +34,17 @@ public class UserRepository
         return true;
     }
 
+    public User find(String email)
+    {
+        User res = null;
+        
+        try {
+            res = jdbcTemplate.queryForObject("SELECT * FROM users WHERE email = ?", rowMapper, User.class, email);
+        } catch(Exception e) {res = null;}
+        
+        return res;
+    }
+
     public User find(int id)
     {
         User res = null;
