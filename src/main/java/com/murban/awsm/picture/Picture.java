@@ -1,4 +1,4 @@
-package com.murban.awsm;
+package com.murban.awsm.picture;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -7,7 +7,7 @@ import lombok.Data;
 @AllArgsConstructor
 public class Picture
 {
-    private int picture_id;
-    private int owner_id;
+    private int pictureID;
+    private int ownerID;
     private String description;
 }

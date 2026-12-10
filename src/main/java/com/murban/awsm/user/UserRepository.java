@@ -1,4 +1,4 @@
-package com.murban.awsm;
+package com.murban.awsm.user;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -15,6 +15,13 @@ public class UserRepository
     private static final String sortCols[] = {"user_id", "username", "fullname"};
     private static final RowMapper<User> rowMapper = (rs, rowNum) ->
         new User(
+            rs.getInt("user_id"),
+            rs.getString("username"),
+            rs.getString("fullname"),
+            Role.valueOf(rs.getString("role"))
+        );
+    private static final RowMapper<UserInfo> userInfoMapper = (rs, rowNum) ->
+        new UserInfo(
             rs.getInt("user_id"),
             rs.getString("username"),
             rs.getString("email"),
@@ -34,12 +41,15 @@ public class UserRepository
         return true;
     }
 
-    public User find(String email)
+    public UserInfo getUserInfo(String email)
     {
-        User res = null;
+        UserInfo res = null;
         
         try {
-            res = jdbcTemplate.queryForObject("SELECT * FROM users WHERE email = ?", rowMapper, User.class, email);
+            res = jdbcTemplate.queryForObject(
+                "SELECT * FROM users WHERE email = ?",
+                userInfoMapper, UserInfo.class, email
+            );
         } catch(Exception e) {res = null;}
         
         return res;
@@ -50,16 +60,21 @@ public class UserRepository
         User res = null;
         
         try {
-            res = jdbcTemplate.queryForObject("SELECT * FROM users WHERE user_id = ?", rowMapper, User.class, id);
+            res = jdbcTemplate.queryForObject(
+                "SELECT user_id, username, fullname, role FROM users WHERE user_id = ?",
+                rowMapper, User.class, id
+            );
         } catch(Exception e) {res = null;}
         
         return res;
     }
 
-    public List<User> find(int page, int pageSize, String filter, int sortBy, boolean asc)
+    public List<User> search(int page, int pageSize, String filter, int sortBy, boolean asc)
     {
         filter = "%" + filter + "%";
-        StringBuilder sb = new StringBuilder("SELECT * FROM users WHERE username ILIKE ? OR fullname ILIKE ?");
+        StringBuilder sb = new StringBuilder(
+            "SELECT user_id, username, fullname, role FROM users WHERE username ILIKE ? OR fullname ILIKE ?"
+        );
 
         if (sortBy >= 0) sb.append(" ORDER BY " + sortCols[sortBy] + (!asc ? " DESC" : ""));
         

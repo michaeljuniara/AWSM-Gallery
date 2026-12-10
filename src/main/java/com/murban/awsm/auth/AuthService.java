@@ -1,6 +1,10 @@
-package com.murban.awsm;
+package com.murban.awsm.auth;
 
 import org.springframework.stereotype.Service;
+
+import com.murban.awsm.user.UserInfo;
+import com.murban.awsm.user.UserRepository;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
@@ -16,15 +20,18 @@ public class AuthService
 
     public String login(HttpSession session, String email, String password)
     {
-        User user = userRepo.find(email);
-        if (user != null && hasher.matches(password, user.getPassword_hash()))
+        if (email == null || password == null) return "Login credentials invalid";
+
+        UserInfo userInfo = userRepo.getUserInfo(email);
+        if (userInfo != null && hasher.matches(password, userInfo.getPasswordHash()))
         {
-            session.setAttribute("username", user.getUsername());
-            session.setAttribute("fullname", user.getFullname());
-            session.setAttribute("role", user.getRole());
+            session.setAttribute("user_id", userInfo.getUserID());
+            session.setAttribute("username", userInfo.getUsername());
+            session.setAttribute("fullname", userInfo.getFullname());
+            session.setAttribute("role", userInfo.getRole());
         }
 
-        if (user == null) return "Login credentials invalid";
+        if (userInfo == null) return "Login credentials invalid";
         else return "Login success";
     }
 

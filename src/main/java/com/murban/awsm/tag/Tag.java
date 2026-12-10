@@ -1,4 +1,4 @@
-package com.murban.awsm;
+package com.murban.awsm.tag;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -7,6 +7,6 @@ import lombok.Data;
 @AllArgsConstructor
 public class Tag
 {
-    private int tag_id;
+    private int tagID;
     private String name;
 }
