@@ -1,4 +1,4 @@
-package com.murban.awsm;
+package com.murban.awsm.user;
 
 public enum Role
 {
