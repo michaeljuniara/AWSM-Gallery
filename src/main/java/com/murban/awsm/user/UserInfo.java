@@ -1,16 +1,16 @@
-package com.murban.awsm;
+package com.murban.awsm.user;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Data
 @AllArgsConstructor
-public class User
+public class UserInfo
 {
-    private int user_id;
+    private int userID;
     private String username;
     private String email;
     private String fullname;
-    private String password_hash;
+    private String passwordHash;
     private Role role;
 }
