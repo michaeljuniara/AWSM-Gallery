@@ -1,4 +1,4 @@
-package com.murban.awsm;
+package com.murban.awsm.picture;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;

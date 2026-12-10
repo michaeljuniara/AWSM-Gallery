@@ -1,4 +1,4 @@
-package com.murban.awsm;
+package com.murban.awsm.tag;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -31,7 +31,7 @@ public class TagRepository
         );
     }
 
-    public List<Tag> findTags(int page, int pageSize, String filter, int sortBy, boolean asc)
+    public List<Tag> search(int page, int pageSize, String filter, int sortBy, boolean asc)
     {
         filter = "%" + filter + "%";
         StringBuilder sb = new StringBuilder("SELECT * FROM tags WHERE name ILIKE ?");
