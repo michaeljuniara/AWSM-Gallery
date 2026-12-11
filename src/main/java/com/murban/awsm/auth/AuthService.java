@@ -37,6 +37,9 @@ public class AuthService
 
     public String register(String username, String email, String fullname, String password)
     {
+        if (username == null || email == null || fullname == null || password == null)
+            return "Username, Email, Fullname, and Password must not be empty";
+
         if (password.length() < 8) return "Password must be at least 8 characters";
 
         if (userRepo.addUser(username, email, fullname, hasher.encode(password), "user"))
