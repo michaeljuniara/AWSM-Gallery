@@ -29,7 +29,7 @@ public class UserController {
 
             return "redirect:/";
         } else {
-            return "redirect:/PopUpLogin?error";
+            return "redirect:/PopUpLogin";
         }
     }
 
