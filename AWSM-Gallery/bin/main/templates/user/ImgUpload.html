@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popup Upload Image</title>
+  <link rel="stylesheet" th:href="@{/css/ImgUpload.css}">
+</head>
+<body>
+  <div class="Overlay">
+    <div class="popup-box">
+      <button type="button" class="close-button">X</button>
+
+      <label class="upload-box">
+        <span>+</span>
+        <input type="file" accept="image/*" hidden>
+      </label>
+
+      <form class="image-desc-form">
+        <input type="text" class="input-title" placeholder="TITLE">
+        <textarea class="input-desc" placeholder="Description"></textarea>
+
+        <div class="tags-label">Tags</div>
+        <div class="tags-container">
+          <button type="button" class="tag-pill tag-add">+</button>
+        </div>
+
+        <button type="submit" class="submit-button">upload</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

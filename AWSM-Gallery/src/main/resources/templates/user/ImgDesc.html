@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Description</title>
+  <link rel="stylesheet" th:href="@{/css/UserImgDesc.css}">
+</head>
+<body>
+  <div class="Overlay">
+    <div class="popup-box">
+      <button type="button" class="close-button">X</button>
+
+      <div class="img-box">
+        <img th:src="@{/pictures/image/{id}(id=${picture.pictureId})}" alt="Image Preview">
+      </div>
+
+      <div class="img-desc-form">
+        <div class="input-title" th:text="'Picture #' + ${picture.pictureId}">TITLE</div>
+        <div class="input-desc" th:text="${picture.description}">Description</div>
+
+        <div class="tags-label">Tags</div>
+        <div class="tags-container">
+          <span class="tag-pill" th:each="tag : ${picture.tags}" th:text="${tag.name}">Politics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
