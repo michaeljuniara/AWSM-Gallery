@@ -1,10 +1,11 @@
 package com.murban.awsm.tag;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
-import java.util.List;
 
 @Repository
 public class TagRepository
@@ -15,6 +16,9 @@ public class TagRepository
     private static final String sortCols[] = {"tag_id", "name"};
     private static final RowMapper<Tag> rowMapper = (rs, rowNum) ->
         new Tag(rs.getInt("tag_id"), rs.getString("name"));
+    
+    private static final RowMapper<NOfPicsOfTagData> NPODRowMapper = (rs, rowNum) ->
+        new NOfPicsOfTagData(rs.getString("name"), rs.getInt("pic_count"));
 
     public boolean addTag(String tag)
     {
@@ -41,5 +45,15 @@ public class TagRepository
         sb.append(" LIMIT ? OFFSET ?");
 
         return jdbcTemplate.query(sb.toString(), rowMapper, filter, pageSize, (page - 1) * pageSize);
+    }
+
+    // untuk ditampilkan pada dashboard Admin
+        public List<NOfPicsOfTagData> nOfPicsOfAllTags()
+    {
+
+        return jdbcTemplate.query(
+            "SELECT tags.name AS name, COUNT(*) AS pic_count FROM tagging JOIN tags ON tagging.tag_id = tags.tag_id GROUP BY tags.name",
+            NPODRowMapper
+        );
     }
 }
