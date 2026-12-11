@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/Auth.js}" defer></script>
+    <title>Masuk atau Daftar</title>
+</head>
+<body>
+    <div class="main-div">
+        <div class="login-pop-up-container">
+            <form id="register-form">
+                <h1>Register</h1>
+                Daftar terlebih dahulu
+                <label for="email">E-mail</label>
+                <input type="email" name="email">
+                <label for="password">Password</label>
+                <input type="password" name="password">
+                <label for="username">Username</label>
+                <input name="username">
+                <label for="fullname">Nama Lengkap</label>
+                <input name="fullname">
+                
+            </form>
+            <button id="register-button" class="green-button bottom-auth-button">Register</button>
+        </div>
+        <div class="login-pop-up-container">
+            <form id="login-form">
+                <h1>Login</h1>
+                Silahkan isi kredensial anda
+                <label for="email">E-mail</label>
+                <input type="email" name="email">
+                <label for="password">Password</label>
+                <input type="password" name="password">
+                
+            </form>
+            <button id="login-button" class="green-button bottom-auth-button">Login</button>
+        </div>
+    </div>
+</body>
+</html>

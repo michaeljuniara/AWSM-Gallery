@@ -81,18 +81,18 @@ header{
     display: flex;  
     justify-content: space-between;
 
-    div{
+    header div{
         display: flex;
         align-items: center;
         margin: 0;
     }
 
-    div:first-child{
+    header div:first-child{
         justify-self: flex-start;
     }
 
 
-    div:last-child{
+    header div:last-child{
         justify-self: flex-end;
     }
 
@@ -183,10 +183,6 @@ footer{
     position: sticky;
 }
 
-button{
-
-}
-
 .image-pop-up-container{
     display: flex;
     background-color: var(--main-bg-color);
@@ -237,37 +233,35 @@ button{
 }
 
 .login-pop-up-container{
-    width: 70vw;
-    height: 90vh;
+    display: flex;
+    justify-content: center;
     background-color: var(--main-bg-color);
     border-radius: 1vw;
     background-color: white;
-    form{
+    .login-pop-up-container form{
         display: flex;
-        width: 50%;
+        /* width: 50%; */
         flex-direction: column;
         align-self: start;
         text-align: start;
         padding: 4vh;
     }
 
-
     .bottom-side{
         margin-top: 0;
     }
 
-    /* debug colors */
-    /* div{
-        background-color: aqua;
-    }
-    >div{
-        background-color: red;
-    } */
     #login{
         display: flex;
         justify-self: flex-end;
         align-self: flex-end;
     }
+}
+
+.main-div
+{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
 }
 
 .tag{
@@ -299,7 +293,7 @@ label{
     margin-left: 0;
 }
 
-#login-button{
+.bottom-auth-button{
     display: flex;
     justify-self: flex-end;
     align-self: flex-end;

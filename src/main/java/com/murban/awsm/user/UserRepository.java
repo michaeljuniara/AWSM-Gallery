@@ -48,7 +48,7 @@ public class UserRepository
         try {
             res = jdbcTemplate.queryForObject(
                 "SELECT * FROM users WHERE email = ?",
-                userInfoMapper, UserInfo.class, email
+                userInfoMapper, email
             );
         } catch(Exception e) {res = null;}
         
