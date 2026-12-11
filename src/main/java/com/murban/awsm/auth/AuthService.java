@@ -21,7 +21,7 @@ public class AuthService
     public boolean login(HttpSession session, String email, String password)
     {
         if (email == null || password == null) return false;
-
+        
         UserInfo userInfo = userRepo.getUserInfo(email);
         if (userInfo != null && hasher.matches(password, userInfo.getPasswordHash()))
         {
