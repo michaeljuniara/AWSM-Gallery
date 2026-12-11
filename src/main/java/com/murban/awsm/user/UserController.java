@@ -20,11 +20,7 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public String checkLogin(
-            @RequestParam String email,
-            @RequestParam String password,
-            HttpSession session) {
-
+    public String checkLogin(@RequestParam String email, @RequestParam String password, HttpSession session) {
         UserInfo userInfo = userRepository.getUserInfo(email);
 
         if (userInfo != null && userInfo.getPasswordHash().equals(password)) {
