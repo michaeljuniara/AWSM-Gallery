@@ -300,3 +300,14 @@ label{
     margin-top: 5vh;
     margin-right: 0;
 }
+
+/* =========== CLASS/ID ADMIN DASHBOARD ========= */
+.stats-container{
+    display: flex;
+    box-shadow: 0px 0.3rem 0.5rem 0.2rem var(--shadow-color);
+    border-radius: 1rem;
+    background-color: white;
+    padding: 2rem;
+    flex-direction: row;
+    
+}

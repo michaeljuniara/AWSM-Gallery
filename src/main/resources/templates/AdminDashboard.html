@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../static/css/style.css">
+    <title>Beranda</title>
+</head>
+<body>
+    <header>
+            <!-- left side -->
+            <div>
+                <span>
+                    <a>
+                        <h2>
+                            upload
+                        </h2>
+                    </a>
+                </span>
+            </div>
+            <!-- right side -->
+            <div>
+                <span>
+                    <a>
+                        <h2>
+                            admin dashboard
+                        </h2>
+                    </a>
+                </span>
+                <span>
+                    <a>
+                        <h2>
+                            login/logout
+                        </h2>
+                    </a>
+                </span>
+            </div>
+            
+
+    </header>
+    <main>
+        <h2>Jumlah Gambar/Tag</h2>
+        <div class="stats-container">
+            
+            <div style="width: 50vw;">
+                <canvas id="bar-chart"></canvas>
+            </div>
+            
+            <div style="width: 20vw;">
+                <canvas id="donut-chart"></canvas>
+            </div>
+        </div>
+
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <script src="../../static/js/AdminStats.js"></script>
+        <!-- th:href="@{/css/UserImgDesc.css}" -->
+</body>
+</html>
