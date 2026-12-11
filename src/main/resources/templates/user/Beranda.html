@@ -3,35 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/style.css">
-    <title>Document</title>
+    <link rel="stylesheet" href="../../static/css/style.css">
+    <title>Beranda</title>
 </head>
 <body>
     <header>
-            <span>
-                <a>
-                    <h2>
-                        upload
-                    </h2>
-                </a>
-            </span>
-            <span>
-                <a>
-                    <h2>
-                        admin dashboard
-                    </h2>
-                </a>
-            </span>
-            <span>
-                <a>
-                    <h2>
-                        login/logout
-                    </h2>
-                </a>
-            </span>
+            <!-- left side -->
+            <div>
+                <span>
+                    <a>
+                        <h2>
+                            upload
+                        </h2>
+                    </a>
+                </span>
+            </div>
+            <!-- right side -->
+            <div>
+                <span>
+                    <a>
+                        <h2>
+                            admin dashboard
+                        </h2>
+                    </a>
+                </span>
+                <span>
+                    <a>
+                        <h2>
+                            login/logout
+                        </h2>
+                    </a>
+                </span>
+            </div>
+            
+
     </header>
     <main>
-        <div>
+        <div id="search-tools">
             <span>
                 <h3>
                     tags
@@ -46,40 +54,39 @@
                 <h3>
                     search
                 </h3>
-                <input type="text">
+                <input type="text" id="search-bar">
             </span>
         </div>
-        <div>
-            <article style="width: 100px; height: 100px;">
+        <div class="images-container">
+            <!-- reference: https://blog.devgenius.io/image-sizing-and-object-fit-in-css-bbb7938981d0
+                            https://www.youtube.com/watch?v=NscHRfuVRnQ
+                            https://albertwalicki.com/learn/solutions/how-to-fit-an-image-into-its-container -->
+            <article>
                 <a>
-                    <img >
+                    <img src="../../static/images/ayam.jpg" alt="" srcset="">
                 </a>
             </article>
-            <article style="width: 100px; height: 100px;">
+            <article>
                 <a>
-                    <img >
+                    <img src="../../static/images/ayam.jpg" alt="" srcset="">
                 </a>
             </article>
-            <article style="width: 100px; height: 100px;">
+            <article>
                 <a>
-                    <img >
+                    <img src="../../static/images/ayam.jpg" alt="" srcset="">
                 </a>
             </article>
-            <article style="width: 100px; height: 100px;">
+            <article>
                 <a>
-                    <img >
+                    <img src="../../static/images/ayam.jpg" alt="" srcset="">
                 </a>
             </article>
-            <article style="width: 100px; height: 100px;">
+            <article>
                 <a>
-                    <img >
+                    <img src="../../static/images/ayam.jpg" alt="" srcset="">
                 </a>
             </article>
-            <article style="width: 100px; height: 100px;">
-                <a>
-                    <img >
-                </a>
-            </article>
+
         </div>
     </main>
     <footer>
