@@ -1,6 +1,6 @@
 :root{
     --main-bg-color: rgb(255, 245, 246);
-    --shadow-color: rgb(203, 221, 228);
+    --shadow-color: rgb(182, 204, 212);
     --brand-font:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -52,6 +52,8 @@ body{
     max-width: fit-content;
     padding: 0.67vw;
     color: white;
+    font-size: x-large;
+    padding: 1vw;
 }
 
 button{
@@ -70,6 +72,8 @@ button{
     max-width: fit-content;
     padding: 0.67vw;
     color: white;
+    font-size: x-large;
+    padding: 1vw;
 }
 
 /* common navbar */
@@ -77,19 +81,32 @@ header{
     display: flex;  
     justify-content: space-between;
 
-    div:last-child{
+    div{
         display: flex;
-        background-color: red;
-        justify-self: flex-end;
         align-items: center;
         margin: 0;
     }
+
+    div:first-child{
+        justify-self: flex-start;
+    }
+
+
+    div:last-child{
+        justify-self: flex-end;
+    }
+
+    height: 10vh;
 }
 
 #search-tools{
     display: flex;
     span{
         display: flex;
+    }
+
+    #search-bar{
+        width: 50vw;
     }
 }
 
@@ -111,7 +128,7 @@ article{
         width: inherit;
         height: inherit;
         padding: 0;
-        background-color: red;
+        background-color: lightslategrey;
         margin: 0;
         border-radius: 1rem;
     }
@@ -125,6 +142,32 @@ article{
     }
 }
 
+table{
+    border-style: solid;
+    border-collapse: collapse;
+    width: 70vw;
+    *{
+        margin: 0;
+        gap: 0;
+    }
+
+    th{
+        background-color:bisque;
+
+    }
+
+    th, td{
+        padding: 1vh;
+        margin: 0;
+        border-style: solid;
+        border-width: 2px;
+    }
+
+    tr:nth-child(even){
+        background-color:rgb(232, 232, 232);
+    }
+}
+
 .images-container{
     display: flex;
     width: 70vw;
@@ -132,6 +175,7 @@ article{
     justify-self: center;
     flex-wrap: wrap;
     justify-content: space-between;
+    border-radius: 2vh;
 }
 
 footer{
@@ -141,4 +185,124 @@ footer{
 
 button{
 
+}
+
+.image-pop-up-container{
+    display: flex;
+    background-color: var(--main-bg-color);
+    border-radius: 1vw;
+    background-color: white;
+    width: 70vw;
+    height: 90vh;
+
+    img{
+        width: 35%;
+        height: 80%;
+        overflow-y: scroll;
+        object-fit:contain;
+        margin: 4%;
+    }
+
+    .image-attributes-container{
+        display: flex;
+        flex-direction: column;
+        align-self: start;
+        text-align: start;
+        width: 60%;
+        height: 90%;
+        justify-content: space-between;
+
+        .bottom-side{
+            margin-top: 0;
+        }
+    }
+
+    .tags-container{
+        display: flex;
+        overflow-x: scroll;
+        gap: 1vw 1vh;
+    }
+    /* debug colors */
+    /* div{
+        background-color: aqua;
+    }
+    >div{
+        background-color: red;
+    } */
+    #upload, #delete{
+        display: flex;
+        justify-self: flex-end;
+        align-self: flex-end;
+    }
+}
+
+.login-pop-up-container{
+    width: 70vw;
+    height: 90vh;
+    background-color: var(--main-bg-color);
+    border-radius: 1vw;
+    background-color: white;
+    form{
+        display: flex;
+        width: 50%;
+        flex-direction: column;
+        align-self: start;
+        text-align: start;
+        padding: 4vh;
+    }
+
+
+    .bottom-side{
+        margin-top: 0;
+    }
+
+    /* debug colors */
+    /* div{
+        background-color: aqua;
+    }
+    >div{
+        background-color: red;
+    } */
+    #login{
+        display: flex;
+        justify-self: flex-end;
+        align-self: flex-end;
+    }
+}
+
+.tag{
+    /* background default warna biru*/
+    background-color: rgb(3, 112, 255);
+    border-radius: 10vh;
+    border-style: none;
+    max-width: fit-content;
+    padding: 0.67vw;
+    color: white;
+    margin: 0;
+}
+
+#description{
+    overflow-y: scroll;
+    height: 40vh;
+    margin-bottom: 0;
+}
+
+/* form classes */
+input{
+    padding: 1vh;
+    border-radius: 1vh;
+    margin: 0;
+    border-style: solid;
+}
+
+label{
+    margin-left: 0;
+}
+
+#login-button{
+    display: flex;
+    justify-self: flex-end;
+    align-self: flex-end;
+    margin-top: 5vh;
+    margin-right: 0;
 }
