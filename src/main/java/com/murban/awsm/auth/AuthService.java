@@ -18,9 +18,9 @@ public class AuthService
 
     private static final BCryptPasswordEncoder hasher = new BCryptPasswordEncoder(12);
 
-    public String login(HttpSession session, String email, String password)
+    public boolean login(HttpSession session, String email, String password)
     {
-        if (email == null || password == null) return "Login credentials invalid";
+        if (email == null || password == null) return false;
 
         UserInfo userInfo = userRepo.getUserInfo(email);
         if (userInfo != null && hasher.matches(password, userInfo.getPasswordHash()))
@@ -31,20 +31,18 @@ public class AuthService
             session.setAttribute("role", userInfo.getRole());
         }
 
-        if (userInfo == null) return "Login credentials invalid";
-        else return "Login success";
+        if (userInfo == null) return false;
+        else return true;
     }
 
-    public String register(String username, String email, String fullname, String password)
+    public boolean register(String username, String email, String fullname, String password)
     {
-        if (username == null || email == null || fullname == null || password == null)
-            return "Username, Email, Fullname, and Password must not be empty";
+        if (username == null || email == null || fullname == null || password == null) return false;
 
-        if (password.length() < 8) return "Password must be at least 8 characters";
+        if (password.length() < 8) return false;
 
-        if (userRepo.addUser(username, email, fullname, hasher.encode(password), "user"))
-            return "User creation success";
-        else return "User creation failed";
+        if (userRepo.addUser(username, email, fullname, hasher.encode(password), "user")) return true;
+        else return false;
     }
 
     public void logout(HttpSession session)
