@@ -27,12 +27,12 @@ public class AuthController
     @GetMapping("/auth/login")
     public String login(HttpSession session, @RequestBody Map<String, Object> body, RedirectAttributes model)
     {
-        String res = authService.login(session, (String) body.get("email"), (String) body.get("password"));
+        boolean success = authService.login(session, (String) body.get("email"), (String) body.get("password"));
 
-        if (res.equals("Login success")) return "redirect:/pictures";
+        if (success) return "redirect:/pictures";
         else
         {
-            model.addFlashAttribute("message", res);
+            model.addFlashAttribute("message", "Login Credentials Invalid");
             return "redirect:/auth";
         }
     }
