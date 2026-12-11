@@ -16,7 +16,7 @@ public class AuthController
     @Autowired
     private AuthService authService;
 
-    @GetMapping("/auth")
+    @GetMapping("/Auth")
     public String auth(HttpSession session)
     {
         if (session.isNew()) return "redirect:/pictures";
