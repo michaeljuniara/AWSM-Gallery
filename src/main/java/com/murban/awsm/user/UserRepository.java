@@ -62,7 +62,7 @@ public class UserRepository
         try {
             res = jdbcTemplate.queryForObject(
                 "SELECT user_id, username, fullname, role FROM users WHERE user_id = ?",
-                rowMapper, User.class, id
+                rowMapper, id
             );
         } catch(Exception e) {res = null;}
         

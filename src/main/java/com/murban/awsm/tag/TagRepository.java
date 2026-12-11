@@ -48,12 +48,12 @@ public class TagRepository
     }
 
     // untuk ditampilkan pada dashboard Admin
-        public List<NOfPicsOfTagData> nOfPicsOfAllTags()
+    public List<NOfPicsOfTagData> nOfPicsOfAllTags()
     {
-
-        return jdbcTemplate.query(
-            "SELECT tags.name AS name, COUNT(*) AS pic_count FROM tagging JOIN tags ON tagging.tag_id = tags.tag_id GROUP BY tags.name",
-            NPODRowMapper
+        return jdbcTemplate.query("""
+            SELECT name, COUNT(*) AS pic_count
+            FROM tagging JOIN tags ON tagging.tag_id = tags.tag_id
+            GROUP BY tags.name""", NPODRowMapper
         );
     }
 }
