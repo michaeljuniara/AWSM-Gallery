@@ -17,7 +17,7 @@ CREATE TABLE users (
 
 CREATE TABLE tags (
     tag_id SERIAL PRIMARY KEY,
-    name varchar(255) NOT NULL CHECK(char_length(name) > 0)
+    name varchar(255) NOT NULL UNIQUE CHECK(char_length(name) > 0)
 );
 
 CREATE TABLE pictures (
