@@ -29,5 +29,5 @@ CREATE TABLE pictures (
 CREATE TABLE tagging (
   tag_id INT REFERENCES tags(tag_id) NOT NULL,
   picture_id INT REFERENCES pictures(picture_id) NOT NULL,
-  UNIQUE(tag_id, picture_id)
+  PRIMARY_KEY(tag_id, picture_id)
 );
