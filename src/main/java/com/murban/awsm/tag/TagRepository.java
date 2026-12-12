@@ -27,6 +27,13 @@ public class TagRepository
         return true;
     }
 
+    public boolean deleteTag(int id)
+    {
+        try {jdbcTemplate.update("DELETE FROM tags WHERE tag_id = ?", id);}
+        catch (Exception e) {return false;}
+        return true;
+    }
+
     public List<Tag> searchByPicture(int picture_id)
     {
         return jdbcTemplate.query(
@@ -45,6 +52,19 @@ public class TagRepository
         sb.append(" LIMIT ? OFFSET ?");
 
         return jdbcTemplate.query(sb.toString(), rowMapper, filter, pageSize, (page - 1) * pageSize);
+    }
+
+    public int validRecords(String filter)
+    {
+        Integer res;
+        try {
+            res = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM tags WHERE name ILIKE ?",
+                Integer.class, filter
+            );
+        } catch(Exception e) {res = 0;}
+
+        return (int) res;
     }
 
     // untuk ditampilkan pada dashboard Admin

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/SearchBar.js}" defer></script>
+    <title>Tags</title>
+</head>
+<body>
+    <th:block th:insert="~{Header :: header}"></th:block>
+    <main>
+        <form class="search-tools">
+            <span>
+                <input type="checkbox">
+                <label>Sort By</label>
+                <span>
+                    <input type="radio" name="sortBy" value="tag_id">
+                    <label>Tag ID</label><br>
+                    <input type="radio" name="sortBy" value="name">
+                    <label>Name</label>
+                </span>
+                <button name="asc" value="">Descending</button>
+            </span>
+            <span>
+                <input type="text" id="search-bar" value="filter">
+                <button type="submit">Search</button>
+            </span>
+        </form>
+        <div class="images-container">
+            <table class="tag-table">
+                <thead>
+                    <tr>
+                        <th>id</th>
+                        <th>nama</th>
+                        <th>Delete</th>
+                    </tr>
+
+                </thead>
+                <!-- enam tujuh hihihi -->
+                <tbody>
+                    <tr th:each="row : ${results}">
+                        <td th:text="${row.tagID}"></td>
+                        <td th:text="${row.name}"></td>
+                        <td>
+                            <form method="POST" action="/tags/delete">
+                                <br name="id" value="${row.tag_id}" hidden>
+                                <button type="submit" class="red-button">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </main>
+    <footer>
+        <button><</button>
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>4</button>
+        <button>5</button>
+        <button>></button>
+    </footer>
+</body>
+</html>
