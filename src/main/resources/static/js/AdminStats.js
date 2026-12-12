@@ -2,11 +2,14 @@
 const bar = document.getElementById('bar-chart');
 const doughnut = document.getElementById('donut-chart');
 
-let barData = 
+// let barData = 
 
+//berusaha mendapatkan data pada 
+// const request = new Request("http://localhost:8080/n-of-pics-of-all-tags");
 
+// const data = JSON.parse(request);
 
-
+// console.log(data);
 
 new Chart(bar, {
     type: 'bar',
