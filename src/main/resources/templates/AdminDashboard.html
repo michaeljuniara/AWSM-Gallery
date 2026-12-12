@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{css/style.css}">
     <title>Beranda</title>
 </head>
 <body>
@@ -11,7 +11,7 @@
             <!-- left side -->
             <div>
                 <span>
-                    <a>
+                    <a >
                         <h2>
                             upload
                         </h2>
@@ -21,7 +21,7 @@
             <!-- right side -->
             <div>
                 <span>
-                    <a>
+                    <a href="AdminDashboard.html" th:href="@{/admin-dashboard}">
                         <h2>
                             admin dashboard
                         </h2>
@@ -52,9 +52,9 @@
         </div>
 
 
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js" th:src="@{https://cdn.jsdelivr.net/npm/chart.js}"></script>
 
-        <script src="../../static/js/AdminStats.js"></script>
+        <script src="../static/js/AdminStats.js" th:src="@{js/AdminStats.js}"></script>
         <!-- th:href="@{/css/UserImgDesc.css}" -->
 </body>
 </html>
