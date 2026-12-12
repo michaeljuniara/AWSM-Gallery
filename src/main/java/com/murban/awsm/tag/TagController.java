@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
 @RequestMapping("/tags")
@@ -34,12 +35,7 @@ public class TagController
 
         return "Tags";
     }
-import org.springframework.web.bind.annotation.ResponseBody;
 
-
-@Controller
-public class TagController
-{
     @Autowired
     private TagRepository tagRepo;
 
@@ -56,18 +52,4 @@ public class TagController
     {
         return "AdminDashboard";
     }
-    // public boolean register(String username, String email, String fullname, String password)
-    // {
-    //     if (username == null || email == null || fullname == null || password == null) return false;
-
-    //     if (password.length() < 8) return false;
-
-    //     if (userRepo.addUser(username, email, fullname, hasher.encode(password), "user")) return true;
-    //     return false;
-    // }
-
-    // public void logout(HttpSession session)
-    // {
-    //     session.invalidate();
-    // }
 }
