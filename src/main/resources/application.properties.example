@@ -1,6 +1,6 @@
 spring.application.name=awsm
 spring.datasource.url=jdbc:postgresql://localhost:5432/awsm_gallery
-spring.datasource.username=murban
+pring.datasource.username=murban
 spring.datasource.password=kangteori
 spring.datasource.hikari.maximum-pool-size=10
 spring.datasource.hikari.minimum-idle=5

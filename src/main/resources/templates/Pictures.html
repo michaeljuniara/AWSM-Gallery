@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/css/style.css">
     <title>Beranda Admin</title>
+    <script th:src="@{/js/Pictures.js}"></script>
 </head>
+
 <body>
     <th:block th:insert="~{Header :: header}"></th:block>
     <main>
@@ -28,46 +31,34 @@
             </span>
         </div>
         <div>
-            <article style="width: 100px; height: 100px;">
-                <a>
-                    <img >
-                </a>
-            </article>
-            <article style="width: 100px; height: 100px;">
-                <a>
-                    <img >
-                </a>
-            </article>
-            <article style="width: 100px; height: 100px;">
-                <a>
-                    <img >
-                </a>
-            </article>
-            <article style="width: 100px; height: 100px;">
-                <a>
-                    <img >
-                </a>
-            </article>
-            <article style="width: 100px; height: 100px;">
-                <a>
-                    <img >
-                </a>
-            </article>
-            <article style="width: 100px; height: 100px;">
-                <a>
-                    <img >
+            <article th:each="pic : ${pictures}" style="width: 100px; height: 100px;">
+                <a href="javascript:void(0)" th:onclick="openPopup([[${pic.pictureID}]], [[${pic.description}]])">
+                    <img th:src="@{/pictures/image/{id}(id=${pic.pictureID})}" th:alt="${pic.description}">
                 </a>
             </article>
         </div>
     </main>
     <footer>
-        <button><</button>
+        <button>&lt;</button>
         <button>1</button>
         <button>2</button>
         <button>3</button>
         <button>4</button>
         <button>5</button>
-        <button>></button>
+        <button>&gt;</button>
     </footer>
+    <div id="image-popup"
+        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); justify-content: center; align-items: center;">
+        <div class="image-pop-up-container" style="flex-direction: column; padding: 2rem; gap: 1rem;">
+            <button type="button" onclick="document.querySelector('#image-popup').style.display='none'"
+                style="align-self: flex-end;">X</button>
+            <textarea id="popup-desc" rows="5"></textarea>
+            <div>
+                <button type="button" class="green-button" onclick="updatePicture()">Update</button>
+                <button type="button" class="red-button" onclick="deletePicture()">Delete</button>
+            </div>
+        </div>
+    </div>
 </body>
+
 </html>
