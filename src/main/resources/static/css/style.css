@@ -7,10 +7,13 @@
 body{
     background-color: var(--main-bg-color);
     font-family: var(--brand-font);
-    *{
+    >*{
         box-sizing: border-box;
         margin: 1vw;
     }
+
+    padding: 0px;
+    margin: 0px;
 }
 
 .card{
@@ -78,25 +81,12 @@ button{
 
 /* common navbar */
 header{
+    margin: 0;
     display: flex;  
     justify-content: space-between;
 
-    header div{
-        display: flex;
-        align-items: center;
-        margin: 0;
-    }
-
-    header div:first-child{
-        justify-self: flex-start;
-    }
-
-
-    header div:last-child{
-        justify-self: flex-end;
-    }
-
-    height: 10vh;
+    background-color: #00000088;
+    padding: 10px;
 }
 
 #search-tools{

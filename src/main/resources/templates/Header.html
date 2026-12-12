@@ -1,3 +1,56 @@
 <header th:fragment="header">
-    <button></button>
+    <span>
+        <a href="/pictures">
+            <button>
+                <h2>
+                    Pictures
+                </h2>
+            </button>
+        </a>
+    </span>
+    <span>
+        <a href="/users">
+            <button>
+                <h2>
+                    Users
+                </h2>
+            </button>
+        </a>
+    </span>
+    <span th:if="${#strings.toString(session.role) == 'admin'}">
+        <a href="/tags">
+            <button>
+                <h2>
+                    Tags
+                </h2>
+            </button>
+        </a>
+    </span>
+    <span th:if="${#strings.toString(session.role) == 'admin'}">
+        <a href="/stats">
+            <button>
+                <h2>
+                    Statistics
+                </h2>
+            </button>
+        </a>
+    </span>
+    <span th:if="${session.role == null}">
+        <a href="/auth">
+            <button>
+                <h2>
+                    Login/Signup
+                </h2>
+            </button>
+        </a>
+    </span>
+    <span th:if="${session.role != null}">
+        <form method="POST" action="/auth/logout">
+            <button type="submit">
+                <h2>
+                    Logout
+                </h2>
+            </button>
+        </form>
+    </span>
 </header>
