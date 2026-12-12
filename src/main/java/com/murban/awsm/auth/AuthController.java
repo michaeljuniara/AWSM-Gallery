@@ -54,6 +54,6 @@ public class AuthController
     public String logout(HttpSession session)
     {
         authService.logout(session);
-        return "redirect:/auth/";
+        return "redirect:/auth";
     }
 }
