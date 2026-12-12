@@ -26,16 +26,16 @@
             <button id="register-button" class="green-button bottom-auth-button">Register</button>
         </div>
         <div class="login-pop-up-container">
-            <form id="login-form">
+            <form id="login-form" method="POST" action="/auth/login">
                 <h1>Login</h1>
                 Silahkan isi kredensial anda
                 <label for="email">E-mail</label>
                 <input type="email" name="email">
                 <label for="password">Password</label>
                 <input type="password" name="password">
-                
+                <button type="submit" id="login-button" class="green-button bottom-auth-button">Login</button>
             </form>
-            <button id="login-button" class="green-button bottom-auth-button">Login</button>
+            
         </div>
     </div>
 </body>

@@ -29,10 +29,9 @@ public class AuthService
             session.setAttribute("username", userInfo.getUsername());
             session.setAttribute("fullname", userInfo.getFullname());
             session.setAttribute("role", userInfo.getRole());
+            return true;
         }
-
-        if (userInfo == null) return false;
-        else return true;
+        return false;
     }
 
     public boolean register(String username, String email, String fullname, String password)
@@ -42,7 +41,7 @@ public class AuthService
         if (password.length() < 8) return false;
 
         if (userRepo.addUser(username, email, fullname, hasher.encode(password), "user")) return true;
-        else return false;
+        return false;
     }
 
     public void logout(HttpSession session)

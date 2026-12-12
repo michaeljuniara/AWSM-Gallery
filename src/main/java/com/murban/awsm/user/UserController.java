@@ -19,19 +19,19 @@ public class UserController {
         return "PopUpLogin";
     }
 
-    @PostMapping("/login")
-    public String checkLogin(@RequestParam String email, @RequestParam String password, HttpSession session) {
-        UserInfo userInfo = userRepository.getUserInfo(email);
+    // @PostMapping("/login")
+    // public String checkLogin(@RequestParam String email, @RequestParam String password, HttpSession session) {
+    //     UserInfo userInfo = userRepository.getUserInfo(email);
 
-        if (userInfo != null && userInfo.getPasswordHash().equals(password)) {
-            //simpan ke session agar showBeranda() tahu user sudah login
-            session.setAttribute("loggedInUser", userInfo);
+    //     if (userInfo != null && userInfo.getPasswordHash().equals(password)) {
+    //         //simpan ke session agar showBeranda() tahu user sudah login
+    //         session.setAttribute("loggedInUser", userInfo);
 
-            return "redirect:/";
-        } else {
-            return "redirect:/PopUpLogin";
-        }
-    }
+    //         return "redirect:/";
+    //     } else {
+    //         return "redirect:/PopUpLogin";
+    //     }
+    // }
 
     @GetMapping("/")
     public String showBeranda(HttpSession session, Model model) {
