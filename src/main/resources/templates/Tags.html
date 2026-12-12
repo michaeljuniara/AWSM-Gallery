@@ -9,32 +9,38 @@
 </head>
 <body>
     <th:block th:insert="~{Header :: header}"></th:block>
+    <form class="search-tools">
+        <span>
+            <input type="checkbox">
+            <label>Sort By</label>
+            <span>
+                <input type="radio" name="sortBy" value="tag_id">
+                <label>Tag ID</label><br>
+                <input type="radio" name="sortBy" value="name">
+                <label>Name</label>
+            </span>
+            <input type="hidden" name="asc">
+            <button name="asc">Ascending</button>
+        </span>
+        <span>
+            <input type="text" id="search-bar" name="filter">
+            <button type="submit">Search</button>
+        </span>
+        <span>
+            <div th:if="${success == null && error == null}" style="background-color: #00000000;"></div>
+            <label th:if="${success}" th:text="${success}" class="success">Error</label>
+            <label th:if="${error}" th:text="${error}" class="error">Error</label>
+            <button class="popup-trigger">Add Tag</button>
+        </span>
+    </form>
     <main>
-        <form class="search-tools">
-            <span>
-                <input type="checkbox">
-                <label>Sort By</label>
-                <span>
-                    <input type="radio" name="sortBy" value="tag_id">
-                    <label>Tag ID</label><br>
-                    <input type="radio" name="sortBy" value="name">
-                    <label>Name</label>
-                </span>
-                <input type="hidden" name="asc">
-                <button name="asc">Ascending</button>
-            </span>
-            <span>
-                <input type="text" id="search-bar" name="filter">
-                <button type="submit">Search</button>
-            </span>
-        </form>
-        <div class="images-container">
+        <div class="table-container">
             <table class="tag-table">
                 <thead>
                     <tr>
                         <th>id</th>
-                        <th>nama</th>
-                        <th>Delete</th>
+                        <th>name</th>
+                        <th>action</th>
                     </tr>
 
                 </thead>
@@ -64,5 +70,15 @@
         <button>5</button>
         <button>></button>
     </footer>
+    <div class="Overlay hidden">
+        <div class="popup-box">
+            <button class="close-button">X</button>
+
+            <form class="image-desc-form" method="POST" action="/tags/add">
+                <input type="text" name="name" class="input-title" placeholder="name">
+                <button type="submit" class="green-button">add</button>
+            </form>
+        </div>
+    </div>
 </body>
 </html>

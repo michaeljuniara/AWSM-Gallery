@@ -22,7 +22,7 @@ public class TagService
         switch (sortBy)
         {
             case "tag_id" -> sortIndex = 0;
-            case "name" -> sortIndex = 0;
+            case "name" -> sortIndex = 1;
         }
 
         return tagRepo.search(page, pageSize, filter, sortIndex, asc);
@@ -32,6 +32,11 @@ public class TagService
     {
         if (filter == null) filter = "";
         return (pageSize - 1 + tagRepo.validRecords(filter)) / pageSize;
+    }
+
+    public boolean addTag(HttpSession session, String name)
+    {
+        return session.getAttribute("role") == Role.admin && tagRepo.addTag(name);
     }
 
     public boolean deleteTag(HttpSession session, int id)
