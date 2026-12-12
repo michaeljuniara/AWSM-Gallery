@@ -2,6 +2,8 @@ const checkbox = document.querySelector("input[type='checkbox']");
 const radio = document.querySelectorAll("input[type='radio']");
 const ascIn = document.querySelector("input[name='asc']");
 const ascBtn = document.querySelector("button[name='asc']");
+const popupBtn = document.querySelector(".popup-trigger");
+const overlay = document.querySelector(".Overlay");
 let i;
 let sort = false;
 let asc = true;
@@ -41,4 +43,13 @@ ascBtn.addEventListener("click", (e) => {
     asc = !asc;
     ascIn.setAttribute("value", asc);
     ascBtn.textContent = asc ? "Ascending" : "Descending";
+});
+
+popupBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    overlay.classList.remove("hidden");
+});
+
+overlay.querySelector(".close-button").addEventListener("click", () => {
+    overlay.classList.add("hidden");
 });
