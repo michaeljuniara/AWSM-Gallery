@@ -1,26 +1,22 @@
 const checkbox = document.querySelector("input[type='checkbox']");
 const radio = document.querySelectorAll("input[type='radio']");
+const ascIn = document.querySelector("input[name='asc']");
 const ascBtn = document.querySelector("button[name='asc']");
 let i;
 let sort = false;
 let asc = true;
 
-console.log(checkbox);
-console.log(radio);
-console.log(ascBtn);
-
 checkbox.addEventListener("change", () => {
     sort = !sort;
-    console.log(sort);
     if (sort)
     {
-        ascBtn.setAttribute("name", "asc");
+        ascIn.setAttribute("name", "asc");
         if (radio) radio[0].checked = true;
     }
     else
     {
         for (i = 0; i < radio.length; i++) radio[i].checked = false;
-        ascBtn.removeAttribute("name");
+        ascIn.removeAttribute("name");
     }
 });
 
@@ -39,9 +35,10 @@ ascBtn.addEventListener("click", (e) => {
         sort = true;
         checkbox.checked = true;
         if (radio) radio[0].checked = true;
+        ascIn.setAttribute("name", "asc");
     }
 
     asc = !asc;
-    ascBtn.setAttribute("asc", asc);
+    ascIn.setAttribute("value", asc);
     ascBtn.textContent = asc ? "Ascending" : "Descending";
 });

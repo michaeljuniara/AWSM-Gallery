@@ -20,10 +20,11 @@
                     <input type="radio" name="sortBy" value="name">
                     <label>Name</label>
                 </span>
-                <button name="asc" value="">Descending</button>
+                <input type="hidden" name="asc">
+                <button name="asc">Ascending</button>
             </span>
             <span>
-                <input type="text" id="search-bar" value="filter">
+                <input type="text" id="search-bar" name="filter">
                 <button type="submit">Search</button>
             </span>
         </form>
@@ -44,7 +45,7 @@
                         <td th:text="${row.name}"></td>
                         <td>
                             <form method="POST" action="/tags/delete">
-                                <br name="id" value="${row.tag_id}" hidden>
+                                <input type="hidden" name="id" th:value="${row.tagID}">
                                 <button type="submit" class="red-button">Delete</button>
                             </form>
                         </td>
