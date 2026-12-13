@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <script th:src="@{/js/Auth.js}" defer></script>
     <title>Masuk atau Daftar</title>
 </head>
 <body>
@@ -25,7 +24,7 @@
             </form>
         </div>
         <div class="login-pop-up-container">
-            <form id="login-form" method="POST" action="/auth/login">
+            <form id="login-form" method="POST" th:action="@{/auth/login}">
                 <h1>Login</h1>
                 Silahkan isi kredensial anda
                 <label for="email">E-mail</label>
