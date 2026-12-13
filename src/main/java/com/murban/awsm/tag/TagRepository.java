@@ -1,7 +1,6 @@
 package com.murban.awsm.tag;
 
 import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -16,9 +15,13 @@ public class TagRepository
     private static final String sortCols[] = {"tag_id", "name"};
     private static final RowMapper<Tag> rowMapper = (rs, rowNum) ->
         new Tag(rs.getInt("tag_id"), rs.getString("name"));
-    
+
     private static final RowMapper<NOfPicsOfTagData> NPODRowMapper = (rs, rowNum) ->
         new NOfPicsOfTagData(rs.getString("name"), rs.getInt("pic_count"));
+
+    public List<Tag> findAll(){
+        return jdbcTemplate.query("SELECT * FROM tags ORDER BY name", rowMapper);
+    }
 
     public boolean addTag(String tag)
     {
@@ -34,10 +37,9 @@ public class TagRepository
         return true;
     }
 
-    public List<Tag> searchByPicture(int picture_id)
-    {
+    public List<Tag> searchByPicture(int picture_id){
         return jdbcTemplate.query(
-            "SELECT * FROM tags WHERE tag_id IN (SELECT tag_id FROM taggings WHERE picture_id = ?)",
+            "SELECT * FROM tags WHERE tag_id IN (SELECT tag_id FROM tagging WHERE picture_id = ?)",
             rowMapper, picture_id
         );
     }
@@ -67,9 +69,6 @@ public class TagRepository
 
         return res;
     }
-
-    // untuk ditampilkan pada dashboard Admin
-    
     public List<NOfPicsOfTagData> nOfPicsOfAllTags()
     {
         return jdbcTemplate.query("""
