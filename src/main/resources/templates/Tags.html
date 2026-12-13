@@ -29,8 +29,8 @@
         <span>
             <!-- transparent block to take up space -->
             <div th:if="${success == null && error == null}" style="background-color: #00000000;"></div>
-            <label th:if="${success}" th:text="${success}" class="success">Error</label>
-            <label th:if="${error}" th:text="${error}" class="error">Error</label>
+            <label th:if="${success}" th:text="${success}" class="success"></label>
+            <label th:if="${error}" th:text="${error}" class="error"></label>
             <button class="popup-trigger">Add Tag</button>
         </span>
     </form>

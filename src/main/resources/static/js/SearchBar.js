@@ -4,6 +4,7 @@ const ascIn = document.querySelector("input[name='asc']");
 const ascBtn = document.querySelector("button[name='asc']");
 const popupBtn = document.querySelector(".popup-trigger");
 const overlay = document.querySelector(".Overlay");
+const sortById = document.querySelector("input[name='sortById']");
 let i;
 let sort = false;
 let asc = true;
@@ -13,12 +14,13 @@ checkbox.addEventListener("change", () => {
     if (sort)
     {
         ascIn.setAttribute("name", "asc");
-        if (radio) radio[0].checked = true;
+        if (radio.length > 0) radio[0].checked = true;
     }
     else
     {
         for (i = 0; i < radio.length; i++) radio[i].checked = false;
         ascIn.removeAttribute("name");
+        if (sortById) sortById.removeAttribute("name");
     }
 });
 
@@ -36,20 +38,22 @@ ascBtn.addEventListener("click", (e) => {
     {
         sort = true;
         checkbox.checked = true;
-        if (radio) radio[0].checked = true;
+        if (radio.length > 0) radio[0].checked = true;
         ascIn.setAttribute("name", "asc");
+        if (sortById) sortById.setAttribute("name", "sortById");
     }
 
     asc = !asc;
     ascIn.setAttribute("value", asc);
+    if (sortById) sortById.setAttribute("value", asc ? 1 : -1);
     ascBtn.textContent = asc ? "Ascending" : "Descending";
 });
 
-popupBtn.addEventListener("click", (e) => {
+if (popupBtn) popupBtn.addEventListener("click", (e) => {
     e.preventDefault();
-    overlay.classList.remove("hidden");
+    if (overlay) overlay.classList.remove("hidden");
 });
 
-overlay.querySelector(".close-button").addEventListener("click", () => {
+if (overlay) overlay.querySelector(".close-button").addEventListener("click", () => {
     overlay.classList.add("hidden");
 });
