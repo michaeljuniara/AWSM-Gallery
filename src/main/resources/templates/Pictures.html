@@ -35,7 +35,7 @@
     </form>
 
     <main>
-        <div>
+        <div class="gallery">
             <article th:each="pic : ${pictures}" style="width: 100px; height: 100px;">
                 <a href="javascript:void(0)"
                     th:onclick="openPopup([[${pic.pictureID}]], [[${pic.description}]], [[${pic.ownerID}]])">
