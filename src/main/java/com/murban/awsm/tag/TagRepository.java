@@ -56,6 +56,7 @@ public class TagRepository
 
     public int validRecords(String filter)
     {
+        filter = "%" + filter + "%";
         Integer res;
         try {
             res = jdbcTemplate.queryForObject(
@@ -64,7 +65,7 @@ public class TagRepository
             );
         } catch(Exception e) {res = 0;}
 
-        return (int) res;
+        return res;
     }
 
     // untuk ditampilkan pada dashboard Admin

@@ -36,7 +36,11 @@ public class TagController
         List<Tag> tags = tagService.getTags(page, pageSize, filter, sortBy, asc);
         int pageCount = tagService.getPageCount(pageSize, filter);
 
-        model.addAttribute("results", tags);
+        model.addAttribute("page", page);
+        model.addAttribute("filter", filter);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("asc", asc);
+        model.addAttribute("tags", tags);
         model.addAttribute("pageCount", pageCount);
 
         return "Tags";

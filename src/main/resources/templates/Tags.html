@@ -27,6 +27,7 @@
             <button type="submit">Search</button>
         </span>
         <span>
+            <!-- transparent block to take up space -->
             <div th:if="${success == null && error == null}" style="background-color: #00000000;"></div>
             <label th:if="${success}" th:text="${success}" class="success">Error</label>
             <label th:if="${error}" th:text="${error}" class="error">Error</label>
@@ -46,7 +47,7 @@
                 </thead>
                 <!-- enam tujuh hihihi -->
                 <tbody>
-                    <tr th:each="row : ${results}">
+                    <tr th:each="row : ${tags}">
                         <td th:text="${row.tagID}"></td>
                         <td th:text="${row.name}"></td>
                         <td>
@@ -61,15 +62,9 @@
             </table>
         </div>
     </main>
-    <footer>
-        <button><</button>
-        <button>1</button>
-        <button>2</button>
-        <button>3</button>
-        <button>4</button>
-        <button>5</button>
-        <button>></button>
-    </footer>
+
+    <th:block th:insert="~{Footer :: footer}" th:with="domain='tags', tags=null"></th:block>
+
     <div class="Overlay hidden">
         <div class="popup-box">
             <button class="close-button">X</button>
