@@ -4,7 +4,7 @@ VALUES
     ('SBillCanine','auctor.vitae@aol.couk','Sybill Cain','$2a$12$u.QpNOA2iGgeNsmrYI2gXeZUCu8SI.apgNi.auN3NNKiqQyXueURa','user'),
     ('DrAlemond','tristique.senectus.et@hotmail.com','Dale Raymond','$2a$12$u.QpNOA2iGgeNsmrYI2gXeZUCu8SI.apgNi.auN3NNKiqQyXueURa','admin'),
     ('HJFod','ante.ipsum@hotmail.couk','Hamish Bradford','$2a$12$u.QpNOA2iGgeNsmrYI2gXeZUCu8SI.apgNi.auN3NNKiqQyXueURa','admin'),
-    ('Xandra6967','malesuada.fames.ac@google.ca','Xandra Adkins','$2a$12$u.QpNOA2iGgeNsmrYI2gXeZUCu8SI.apgNi.auN3NNKiqQyXueURa','user');
+    ('Xandra6967','malesuada.fames.ac@google.ca','Xandra Adkins','$2a$12$u.QpNOA2iGgeNsmrYI2gXeZUCu8SI.apgNi.auN3NNKiqQyXueURa','user'),
     ('Phainon','phainon@gmail.com','Phainon Khaslana','$2a$12$u.QpNOA2iGgeNsmrYI2gXeZUCu8SI.apgNi.auN3NNKiqQyXueURa','user'),
     ('Cherry','cerydra@gmail.com','Cerydra Amphoreus','$2a$12$u.QpNOA2iGgeNsmrYI2gXeZUCu8SI.apgNi.auN3NNKiqQyXueURa','user'),
     ('Kirito','kirito.kirigaya@gmail.com','Kirito Kirigaya','$2a$12$u.QpNOA2iGgeNsmrYI2gXeZUCu8SI.apgNi.auN3NNKiqQyXueURa','user'),
