@@ -1,7 +1,6 @@
 package com.murban.awsm.picture;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -18,8 +17,6 @@ public class PictureController {
 
     @Autowired
     private PictureRepository pictureRepo;
-    @Value("${app.upload.dir}")
-    private String dir;
 
     @GetMapping("/pictures")
     public String pictures(
@@ -77,7 +74,7 @@ public class PictureController {
         int pictureId = pictureRepo.uploadPicture(ownerId, description, tags);
         if (pictureId != -1) {
             try {
-                File folder = new File(dir).getAbsoluteFile();
+                File folder = new File("images").getAbsoluteFile();
                 folder.mkdirs();
                 file.transferTo(new File(folder, pictureId + ""));
             } catch (Exception e) {
