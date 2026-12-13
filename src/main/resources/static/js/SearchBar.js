@@ -8,7 +8,7 @@ let i;
 let sort = false;
 let asc = true;
 
-checkbox.addEventListener("change", () => {
+if (checkbox) checkbox.addEventListener("change", () => {
     sort = !sort;
     if (sort)
     {
@@ -30,7 +30,7 @@ for (i = 0; i < radio.length; i++)
     });
 }
 
-ascBtn.addEventListener("click", (e) => {
+if (ascBtn) ascBtn.addEventListener("click", (e) => {
     e.preventDefault();
     if (!sort)
     {
@@ -45,11 +45,11 @@ ascBtn.addEventListener("click", (e) => {
     ascBtn.textContent = asc ? "Ascending" : "Descending";
 });
 
-popupBtn.addEventListener("click", (e) => {
+if (popupBtn) popupBtn.addEventListener("click", (e) => {
     e.preventDefault();
     overlay.classList.remove("hidden");
 });
 
-overlay.querySelector(".close-button").addEventListener("click", () => {
+if (overlay) overlay.querySelector(".close-button").addEventListener("click", () => {
     overlay.classList.add("hidden");
 });
