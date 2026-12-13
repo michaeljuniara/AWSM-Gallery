@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/SearchBar.js}" defer></script>
+    <title>Tags</title>
+</head>
+<body>
+    <th:block th:insert="~{Header :: header}"></th:block>
+    <form class="search-tools">
+        <span>
+            <input type="checkbox">
+            <label>Sort By</label>
+            <span>
+                <input type="radio" name="sortBy" value="tag_id">
+                <label>Tag ID</label><br>
+                <input type="radio" name="sortBy" value="name">
+                <label>Name</label>
+            </span>
+            <input type="hidden" name="asc">
+            <button name="asc">Ascending</button>
+        </span>
+        <span>
+            <input type="text" id="search-bar" name="filter">
+            <button type="submit">Search</button>
+        </span>
+        <span>
+            <!-- transparent block to take up space -->
+            <div th:if="${success == null && error == null}" style="background-color: #00000000;"></div>
+            <label th:if="${success}" th:text="${success}" class="success"></label>
+            <label th:if="${error}" th:text="${error}" class="error"></label>
+            <button class="popup-trigger">Add Tag</button>
+        </span>
+    </form>
+    <main>
+        <div class="table-container">
+            <table class="tag-table">
+                <thead>
+                    <tr>
+                        <th>id</th>
+                        <th>name</th>
+                        <th>action</th>
+                    </tr>
+
+                </thead>
+                <!-- enam tujuh hihihi -->
+                <tbody>
+                    <tr th:each="row : ${tags}">
+                        <td th:text="${row.tagID}"></td>
+                        <td th:text="${row.name}"></td>
+                        <td>
+                            <form method="POST" th:action="@{/tags/delete}">
+                                <input type="hidden" name="id" th:value="${row.tagID}">
+                                <button type="submit" class="red-button">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </main>
+
+    <th:block th:insert="~{Footer :: footer}" th:with="domain='tags', tags=null"></th:block>
+
+    <div class="Overlay hidden">
+        <div class="popup-box">
+            <button class="close-button">X</button>
+
+            <form class="image-desc-form" method="POST" th:action="@{/tags/add}">
+                <input type="text" name="name" class="input-title" placeholder="name">
+                <button type="submit" class="green-button">add</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

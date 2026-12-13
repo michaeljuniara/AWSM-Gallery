@@ -1,73 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/style.css">
-    <title>Beranda Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Pictures</title>
+    <script th:src="@{/js/Pictures.js}" defer></script>
+    <script th:src="@{/js/SearchBar.js}" defer></script>
 </head>
+
 <body>
     <th:block th:insert="~{Header :: header}"></th:block>
+
+    <form class="search-tools" action="/pictures" method="GET">
+        <span>
+            <input type="hidden" name="sortById">
+            <input type="checkbox">
+            <label>Sort By ID</label>
+            <input type="hidden" name="asc">
+            <button type="button" name="asc">Ascending</button>
+            <input type="hidden" name="tags">
+            <button type="button" name="tags">Tags</button>
+        </span>
+        <span>
+            <input type="text" id="search-bar" name="filter">
+            <button type="submit">Search</button>
+        </span>
+        <span>
+            <div th:if="${success == null && error == null}" style="background-color: #00000000;"></div>
+            <label th:if="${success}" th:text="${success}" class="success"></label>
+            <label th:if="${error}" th:text="${error}" class="error"></label>
+            <button type="button" class="popup-trigger" onclick="openUploadPopup()">Upload</button>
+        </span>
+    </form>
+
     <main>
         <div>
-            <span>
-                <h3>
-                    Tags
-                </h3>
-            </span>
-            <span>
-                <h3>
-                    Sort
-                </h3>
-            </span>
-            <span>
-                <h3>
-                    Search
-                </h3>
-                <input type="text">
-            </span>
-        </div>
-        <div>
-            <article style="width: 100px; height: 100px;">
-                <a>
-                    <img >
-                </a>
-            </article>
-            <article style="width: 100px; height: 100px;">
-                <a>
-                    <img >
-                </a>
-            </article>
-            <article style="width: 100px; height: 100px;">
-                <a>
-                    <img >
-                </a>
-            </article>
-            <article style="width: 100px; height: 100px;">
-                <a>
-                    <img >
-                </a>
-            </article>
-            <article style="width: 100px; height: 100px;">
-                <a>
-                    <img >
-                </a>
-            </article>
-            <article style="width: 100px; height: 100px;">
-                <a>
-                    <img >
+            <article th:each="pic : ${pictures}" style="width: 100px; height: 100px;">
+                <a href="javascript:void(0)" th:onclick="openPopup([[${pic.pictureID}]], [[${pic.description}]])">
+                    <img th:src="@{images/{picID}(picID=${pic.pictureID})}" th:alt="${pic.description}">
                 </a>
             </article>
         </div>
     </main>
-    <footer>
-        <button><</button>
-        <button>1</button>
-        <button>2</button>
-        <button>3</button>
-        <button>4</button>
-        <button>5</button>
-        <button>></button>
-    </footer>
+    <th:block th:insert="~{Footer :: footer}" th:with="domain='pictures'"></th:block>
+
+    <div id="image-popup"
+        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 999;">
+        <div class="image-pop-up-container" style="flex-direction: column; padding: 2rem; gap: 1rem;">
+            <button type="button" onclick="document.querySelector('#image-popup').style.display='none'"
+                style="align-self: flex-end;">X</button>
+            <img id="popup-img" src="" alt="" style="max-height: 300px; width: auto; object-fit: contain;">
+            <textarea id="popup-desc" rows="5"></textarea>
+            <div>
+                <button type="button" class="green-button" onclick="updatePicture()">Update</button>
+                <button type="button" class="red-button" onclick="deletePicture()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="upload-popup"
+        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 999;">
+        <div class="image-pop-up-container" style="flex-direction: column; padding: 2rem; gap: 1rem;">
+            <button type="button" onclick="closeUploadPopup()" style="align-self: flex-end;">X</button>
+            <form action="/pictures/upload" method="POST" enctype="multipart/form-data"
+                style="display: flex; flex-direction: column; gap: 1rem;">
+                <input type="file" name="file" accept="image/*" required>
+                <textarea name="description" rows="4" placeholder="Deskripsi gambar..." required></textarea>
+                <div>
+                    <label><input type="checkbox" name="tags" value="1"> Politics</label>
+                    <label><input type="checkbox" name="tags" value="2"> Religion</label>
+                    <label><input type="checkbox" name="tags" value="3"> Entertainment</label>
+                </div>
+                <button type="submit" class="green-button">Upload</button>
+            </form>
+        </div>
+    </div>
 </body>
+
 </html>

@@ -27,7 +27,7 @@
         </a>
     </span>
     <span th:if="${#strings.toString(session.role) == 'admin'}">
-        <a href="/stats">
+        <a href="/tags/stats">
             <button>
                 <h2>
                     Statistics
@@ -45,7 +45,7 @@
         </a>
     </span>
     <span th:if="${session.role != null}">
-        <form method="POST" action="/auth/logout">
+        <form method="POST" th:action="@{/auth/logout}">
             <button type="submit">
                 <h2>
                     Logout

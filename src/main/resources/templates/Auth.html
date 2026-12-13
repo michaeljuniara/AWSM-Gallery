@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <script th:src="@{/js/Auth.js}" defer></script>
     <title>Masuk atau Daftar</title>
 </head>
 <body>
@@ -14,24 +13,26 @@
                 <h1>Register</h1>
                 Daftar terlebih dahulu
                 <label for="email">E-mail</label>
-                <input type="email" name="email">
+                <input type="email" name="email" required maxlength="255">
                 <label for="password">Password</label>
-                <input type="password" name="password">
+                <input type="password" name="password" required minlength="5" maxlength="255">
                 <label for="username">Username</label>
-                <input name="username">
-                <label for="fullname">Nama Lengkap</label>
-                <input name="fullname">
+                <input name="username" required minlength="5" maxlength="255">
+                <label for="fullname" >Nama Lengkap</label>
+                <input name="fullname" required maxlength="255">
                 <button type="submit" id="register-button" class="green-button bottom-auth-button">Register</button>
             </form>
+            <!-- <div th:text="${success}">not successful</div>
+            <div th:text="${error}">not successful</div> -->
         </div>
         <div class="login-pop-up-container">
-            <form id="login-form" method="POST" action="/auth/login">
+            <form id="login-form" method="POST" th:action="@{/auth/login}">
                 <h1>Login</h1>
                 Silahkan isi kredensial anda
-                <label for="email">E-mail</label>
-                <input type="email" name="email">
+                <label for="email" >E-mail</label>
+                <input type="email" name="email" required>
                 <label for="password">Password</label>
-                <input type="password" name="password">
+                <input type="password" name="password" required minlength="5" maxlength="255">
                 <button type="submit" id="login-button" class="green-button bottom-auth-button">Login</button>
             </form>
             
