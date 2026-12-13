@@ -1,4 +1,3 @@
-
 package com.murban.awsm.picture;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -6,7 +5,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import jakarta.servlet.http.HttpSession;
 
+import java.io.File;
 import java.util.List;
 import java.util.Map;
 
@@ -58,5 +60,27 @@ public class PictureController {
             return ResponseEntity.ok(Map.of("success", true, "redirect", "/pictures"));
         }
         return ResponseEntity.badRequest().body(Map.of("success", false, "error", "Gagal menghapus gambar"));
+    }
+    @PostMapping("/pictures/upload")
+    public String upload(
+            @RequestParam MultipartFile file,
+            @RequestParam String description,
+            @RequestParam(required = false) List<Integer> tags,
+            HttpSession session) {
+
+        Integer ownerId = (Integer) session.getAttribute("user_id");
+        if (ownerId == null) return "redirect:/auth";
+
+        int pictureId = pictureRepo.uploadPicture(ownerId, description, tags);
+        if (pictureId != -1) {
+            try {
+                File folder = new File("uploads").getAbsoluteFile();
+                folder.mkdirs();
+                file.transferTo(new File(folder, pictureId + ""));
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        return "redirect:/pictures";
     }
 }
