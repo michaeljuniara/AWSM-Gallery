@@ -3,39 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" th:href="@{/css/users.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/SearchBar.js}" defer></script>
     <title>Users</title>
 </head>
 <body>
-    <th:block th:insert="~{Header :: header}"></th:block> 
+    <label th:text="${pageSize + ' ' + pageCount}"></label>
+    <th:block th:insert="~{Header :: header}"></th:block>
+    <form class="search-tools">
+        <span>
+            <input type="checkbox">
+            <label>Sort By</label>
+            <span>
+                <input type="radio" name="sortBy" value="user_id">
+                <label>User ID</label><br>
+                <input type="radio" name="sortBy" value="username">
+                <label>Username</label><br>
+                <input type="radio" name="sortBy" value="fullname">
+                <label>Fullname</label>
+            </span>
+            <input type="hidden" name="asc">
+            <button name="asc">Ascending</button>
+        </span>
+        <span>
+            <input type="text" id="search-bar" name="filter">
+            <button type="submit">Search</button>
+        </span>
+        <span>
+            <!-- transparent block to take up space -->
+            <div th:if="${success == null && error == null}" style="background-color: #00000000;"></div>
+            <label th:if="${success}" th:text="${success}" class="success"></label>
+            <label th:if="${error}" th:text="${error}" class="error"></label>
+        </span>
+    </form>
     <main>
-        <div id="search-tools">
-            <span>
-                <h3>tags</h3>
-            </span>
-            <span>
-                <h3>sort</h3>
-            </span>
-            <span>
-                <h3>search</h3>
-                <input type="text" id="search-bar" placeholder="Cari username / nama...">
-            </span>
-        </div>
-
         <div class="images-container">
-            <table>
+            <table class="user-table">
                 <thead>
                     <tr>
                         <th>id</th>
                         <th>username</th>
-                        <th>nama lengkap</th>                        
+                        <th>nama lengkap</th>
+                        <th>action</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr th:each="user : ${users}">
-                        <td th:text="${user.userID}">1</td>
-                        <td th:text="${user.username}">MomentCapturer</td>
-                        <td th:text="${user.fullname}">Jonathan Doe</td>
+                    <tr th:each="row : ${users}">
+                        <td th:text="${row.userID}">1</td>
+                        <td th:text="${row.username}">MomentCapturer</td>
+                        <td th:text="${row.fullname}">Jonathan Doe</td>
+                        <td th:id="${#strings.toString(session.role) == 'admin'}">
+                            <form method="POST" th:action="@{/users/delete}">
+                                <input type="hidden" name="id" th:value="${row.userID}">
+                                <button type="submit" class="red-button">Delete</button>
+                            </form>
+                        </td>
                     </tr>
                 </tbody>
             </table>
