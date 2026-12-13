@@ -74,9 +74,8 @@ public class TagController
         return tagRepo.nOfPicsOfAllTags();
     }
 
-    // TODO:ini harusnya dilakukan pada controller lain mungkin.
     @GetMapping("/stats")
-    public String pictures(Model model)
+    public String pictures(Model model, HttpSession session)
     {
         return "Statistics";
     }
