@@ -20,8 +20,7 @@
             <label>Sort By ID</label>
             <input type="hidden" name="asc">
             <button type="button" name="asc">Ascending</button>
-            <input type="hidden" name="tags">
-            <button type="button" name="tags">Tags</button>
+            <button type="button" name="tags" onclick="openTagPopup()">Tags</button>
         </span>
         <span>
             <input type="text" id="search-bar" name="filter">
@@ -38,43 +37,66 @@
     <main>
         <div>
             <article th:each="pic : ${pictures}" style="width: 100px; height: 100px;">
-                <a href="javascript:void(0)" th:onclick="openPopup([[${pic.pictureID}]], [[${pic.description}]])">
-                    <img th:src="@{images/{picID}(picID=${pic.pictureID})}" th:alt="${pic.description}">
+                <a href="javascript:void(0)"
+                    th:onclick="openPopup([[${pic.pictureID}]], [[${pic.description}]], [[${pic.ownerID}]])">
+                    <img th:src="@{/images/{picID}(picID=${pic.pictureID})}" th:alt="${pic.description}">
                 </a>
             </article>
         </div>
     </main>
+
     <th:block th:insert="~{Footer :: footer}" th:with="domain='pictures'"></th:block>
 
-    <div id="image-popup"
-        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 999;">
-        <div class="image-pop-up-container" style="flex-direction: column; padding: 2rem; gap: 1rem;">
-            <button type="button" onclick="document.querySelector('#image-popup').style.display='none'"
-                style="align-self: flex-end;">X</button>
-            <img id="popup-img" src="" alt="" style="max-height: 300px; width: auto; object-fit: contain;">
-            <textarea id="popup-desc" rows="5"></textarea>
-            <div>
+    <div id="image-popup" class="popup-overlay" th:data-user-id="${session.user_id}" th:data-role="${session.role}">
+        <div class="image-pop-up-container popup-box-col">
+            <button type="button" class="popup-close" onclick="closePopup()">X</button>
+            <img id="popup-img" src="" alt="">
+            <textarea id="popup-desc" rows="4"></textarea>
+
+            <div id="popup-tags">
+                <label th:each="t : ${allTags}">
+                    <input type="checkbox" name="editTags" th:value="${t.tagID}">
+                    <span th:text="${t.name}"></span>
+                </label>
+            </div>
+
+            <div id="popup-actions">
                 <button type="button" class="green-button" onclick="updatePicture()">Update</button>
                 <button type="button" class="red-button" onclick="deletePicture()">Delete</button>
             </div>
         </div>
     </div>
 
-    <div id="upload-popup"
-        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 999;">
-        <div class="image-pop-up-container" style="flex-direction: column; padding: 2rem; gap: 1rem;">
-            <button type="button" onclick="closeUploadPopup()" style="align-self: flex-end;">X</button>
+    <div id="upload-popup" class="popup-overlay">
+        <div class="image-pop-up-container popup-box-col">
+            <button type="button" class="popup-close" onclick="closeUploadPopup()">X</button>
             <form action="/pictures/upload" method="POST" enctype="multipart/form-data"
-                style="display: flex; flex-direction: column; gap: 1rem;">
-                <input type="file" name="file" accept="image/*" required>
-                <textarea name="description" rows="4" placeholder="Deskripsi gambar..." required></textarea>
+                onsubmit="return validateUpload(this)">
+                <input type="file" name="file" accept="image/*" required><br><br>
+                <textarea name="description" rows="3" placeholder="Deskripsi..." required></textarea><br><br>
                 <div>
-                    <label><input type="checkbox" name="tags" value="1"> Politics</label>
-                    <label><input type="checkbox" name="tags" value="2"> Religion</label>
-                    <label><input type="checkbox" name="tags" value="3"> Entertainment</label>
-                </div>
+                    <label th:each="t : ${allTags}">
+                        <input type="checkbox" name="tags" th:value="${t.tagID}">
+                        <span th:text="${t.name}"></span>
+                    </label>
+                </div><br>
                 <button type="submit" class="green-button">Upload</button>
             </form>
+        </div>
+    </div>
+
+    <div id="tag-popup" class="popup-overlay">
+        <div class="image-pop-up-container popup-box-col">
+            <button type="button" class="popup-close" onclick="closeTagPopup()">X</button>
+            <h3>Filter Tags</h3>
+            <div>
+                <label th:each="t : ${allTags}">
+                    <input type="checkbox" th:value="${t.name}"
+                        th:checked="${selectedTags != null && selectedTags.contains(t.name)}">
+                    <span th:text="${t.name}"></span>
+                </label>
+            </div>
+            <button type="button" class="green-button" onclick="applyTagSearch()">Terapkan</button>
         </div>
     </div>
 </body>
