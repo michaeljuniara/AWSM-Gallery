@@ -3,56 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-    <title>Users</title>
+    <link rel="stylesheet" th:href="@{/css/users.css}">
+    <title>Beranda</title>
 </head>
 <body>
     <th:block th:insert="~{Header :: header}"></th:block> 
     <main>
         <div id="search-tools">
             <span>
-                <h3>
-                    tags
-                </h3>
+                <h3>tags</h3>
             </span>
             <span>
-                <h3>
-                    sort
-                </h3>
+                <h3>sort</h3>
             </span>
             <span>
-                <h3>
-                    search
-                </h3>
-                <input type="text" id="search-bar">
+                <h3>search</h3>
+                <input type="text" id="search-bar" placeholder="Search...">
             </span>
         </div>
+
         <div class="images-container">
             <table>
                 <thead>
                     <tr>
                         <th>id</th>
                         <th>username</th>
-                        <th>nama lengkap</th>
-                        <th th:if="${isAdmin}">action</th>
+                        <th>nama lengkap</th>                        
                     </tr>
                 </thead>
                 <tbody>
                     <tr th:each="user : ${users}">
-                        <td th:text="${user.userID}">1</td>
+                        <td th:text="${user.userId}">1</td>
                         <td th:text="${user.username}">MomentCapturer</td>
                         <td th:text="${user.fullname}">Jonathan Doe</td>
-                        <td th:if="${isAdmin}">
-                            <form method="POST" action="/users/delete">
-                                <input type="hidden" name="id" th:value="${user.userID}">
-                                <button type="submit" class="red-button">Delete</button>
-                            </form>
-                        </td>
                     </tr>
                 </tbody>
             </table>
         </div>
     </main>
-    <th:block th:insert="~{Footer :: footer}"></th:block>
+
+    <footer>
+        <button type="button">&lt;</button>
+        <button type="button" class="active">1</button>
+        <button type="button">2</button>
+        <button type="button">3</button>
+        <button type="button">4</button>
+        <button type="button">5</button>
+        <button type="button">&gt;</button>
+    </footer>
 </body>
 </html>
