@@ -24,6 +24,10 @@ public class UserService {
         } else {
             keyword = filter.trim();
         }
+        //jaga parameter supaya offset tidak negatif dan index sort tidak keluar batas
+        if (page < 1) page = 1;
+        if (pageSize < 1) pageSize = 10;
+        if (sortBy < 0 || sortBy > 2) sortBy = -1;
         return userRepository.search(page, pageSize, keyword, sortBy, asc);
     }
 
