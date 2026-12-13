@@ -11,7 +11,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.List;
 
 @Controller
-public class UserController {
+public class UserController
+{
     private final UserService userService;
 
     public UserController(UserService userService) {
@@ -23,42 +24,29 @@ public class UserController {
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(defaultValue = "") String filter,
-            @RequestParam(defaultValue = "0") int sortBy,
+            @RequestParam(defaultValue = "") String sortBy,
             @RequestParam(defaultValue = "true") boolean asc,
             HttpSession session,
             Model model) {
-
-        Object role = session.getAttribute("role");
-        boolean isAdmin = userService.isAdmin(role);
-
-        if (page < 1) page = 1;
-        //cek size supaya tidak negatif
-        int pageSize = size < 1 ? 10 : size;
-        List<User> users = userService.searchUsers(page, pageSize + 1, filter, sortBy, asc);
-        boolean hasNext = users.size() > pageSize; //cek apakah ada halaman berikutnya
-        if (hasNext) users = users.subList(0, pageSize);
+        List<User> users = userService.searchUsers(page, size, filter, sortBy, asc);
+        int pageCount = userService.getPageCount(1, "");
 
         model.addAttribute("users", users);
         model.addAttribute("domain", "users");
-        model.addAttribute("pageCount", hasNext ? page + 1 : page);
+        model.addAttribute("pageCount", pageCount);
         model.addAttribute("filter", filter);
         model.addAttribute("page", page);
         model.addAttribute("size", size);
         model.addAttribute("sortBy", sortBy);
         model.addAttribute("asc", asc);
-        model.addAttribute("isAdmin", isAdmin);
 
         return "Users"; 
     }
 
     //delete user (admin only)
     @PostMapping("/users/delete")
-    public String deleteUser(@RequestParam int id, HttpSession session, RedirectAttributes model) {
-        Object role = session.getAttribute("role");
-        //menyimpan id dengan key "user_id"
-        Integer currentUserId = (Integer) session.getAttribute("user_id");
-
-        if (userService.deleteUser(id, role, currentUserId))
+    public String deleteUser(@RequestParam int id, HttpSession session, RedirectAttributes model){
+        if (userService.deleteUser(session, id))
             model.addFlashAttribute("success", "deletion success");
         else model.addFlashAttribute("error", "deletion failed");
 
