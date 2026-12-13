@@ -75,9 +75,9 @@ public class TagController
     }
 
     // TODO:ini harusnya dilakukan pada controller lain mungkin.
-    @GetMapping("/admin-dashboard")
+    @GetMapping("/stats")
     public String pictures(Model model)
     {
-        return "AdminDashboard";
+        return "Statistics";
     }
 }
