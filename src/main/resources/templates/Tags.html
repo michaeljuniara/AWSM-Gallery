@@ -51,7 +51,7 @@
                         <td th:text="${row.tagID}"></td>
                         <td th:text="${row.name}"></td>
                         <td>
-                            <form method="POST" action="/tags/delete">
+                            <form method="POST" th:action="@{/tags/delete}">
                                 <input type="hidden" name="id" th:value="${row.tagID}">
                                 <button type="submit" class="red-button">Delete</button>
                             </form>
@@ -69,7 +69,7 @@
         <div class="popup-box">
             <button class="close-button">X</button>
 
-            <form class="image-desc-form" method="POST" action="/tags/add">
+            <form class="image-desc-form" method="POST" th:action="@{/tags/add}">
                 <input type="text" name="name" class="input-title" placeholder="name">
                 <button type="submit" class="green-button">add</button>
             </form>
