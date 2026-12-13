@@ -3,41 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../../static/css/style.css">
-    <title>Beranda</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Users</title>
 </head>
 <body>
-    <header>
-            <!-- left side -->
-            <div>
-                <span>
-                    <a>
-                        <h2>
-                            upload
-                        </h2>
-                    </a>
-                </span>
-            </div>
-            <!-- right side -->
-            <div>
-                <span>
-                    <a>
-                        <h2>
-                            admin dashboard
-                        </h2>
-                    </a>
-                </span>
-                <span>
-                    <a>
-                        <h2>
-                            login/logout
-                        </h2>
-                    </a>
-                </span>
-            </div>
-            
-
-    </header>
+    <th:block th:insert="~{Header :: header}"></th:block> 
     <main>
         <div id="search-tools">
             <span>
@@ -63,48 +33,26 @@
                     <tr>
                         <th>id</th>
                         <th>username</th>
-                        <th>nama lengkap</th>                        
+                        <th>nama lengkap</th>
+                        <th th:if="${isAdmin}">action</th>
                     </tr>
-
                 </thead>
-                <!-- enam tujuh hihihi -->
                 <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>MomentCapturer</td>
-                        <td>Jonathan Doe</td>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.userID}">1</td>
+                        <td th:text="${user.username}">MomentCapturer</td>
+                        <td th:text="${user.fullname}">Jonathan Doe</td>
+                        <td th:if="${isAdmin}">
+                            <form method="POST" action="/users/delete">
+                                <input type="hidden" name="id" th:value="${user.userID}">
+                                <button type="submit" class="red-button">Delete</button>
+                            </form>
+                        </td>
                     </tr>
-
-                    <tr>
-                        <td>1</td>
-                        <td>MomentCapturer</td>
-                        <td>Jonathan Doe</td>
-                    </tr>
-
-                    <tr>
-                        <td>1</td>
-                        <td>MomentCapturer</td>
-                        <td>Jonathan Doe</td>
-                    </tr>
-
-                    <tr>
-                        <td>1</td>
-                        <td>MomentCapturer</td>
-                        <td>Jonathan Doe</td>
-                    </tr>
-
                 </tbody>
             </table>
         </div>
     </main>
-    <footer>
-        <button><</button>
-        <button>1</button>
-        <button>2</button>
-        <button>3</button>
-        <button>4</button>
-        <button>5</button>
-        <button>></button>
-    </footer>
+    <th:block th:insert="~{Footer :: footer}"></th:block>
 </body>
 </html>
