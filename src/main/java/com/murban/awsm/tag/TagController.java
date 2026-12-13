@@ -14,6 +14,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import jakarta.servlet.http.HttpSession;
 
+import com.murban.awsm.user.Role;
+
 @Controller
 @RequestMapping("/tags")
 public class TagController
@@ -24,6 +26,7 @@ public class TagController
 
     @GetMapping("")
     public String search(
+        HttpSession session,
         @RequestParam(defaultValue = "1") int page,
         @RequestParam(defaultValue = "") String filter,
         @RequestParam(defaultValue = "") String sortBy,
@@ -31,6 +34,8 @@ public class TagController
         Model model
     )
     {
+        if (session.getAttribute("role") != Role.admin) return "redirect:home";
+
         List<Tag> tags = tagService.getTags(page, pageSize, filter, sortBy, asc);
         int pageCount = tagService.getPageCount(pageSize, filter);
 
@@ -74,10 +79,10 @@ public class TagController
         return tagRepo.nOfPicsOfAllTags();
     }
 
-    // TODO:ini harusnya dilakukan pada controller lain mungkin.
     @GetMapping("/stats")
-    public String pictures(Model model)
+    public String pictures(HttpSession session, Model model)
     {
+        if (session.getAttribute("role") != Role.admin) return "redirect:/home";
         return "Statistics";
     }
 }
