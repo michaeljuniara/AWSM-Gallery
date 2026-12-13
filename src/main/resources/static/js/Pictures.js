@@ -2,8 +2,17 @@ let currentPicId = null;
 
 function openPopup(id, description) {
     currentPicId = id;
+    document.querySelector("#popup-img").src = "/pictures/image/" + id;
     document.querySelector("#popup-desc").value = description;
     document.querySelector("#image-popup").style.display = "flex";
+}
+
+function openUploadPopup() {
+    document.querySelector("#upload-popup").style.display = "flex";
+}
+
+function closeUploadPopup() {
+    document.querySelector("#upload-popup").style.display = "none";
 }
 
 async function updatePicture(tags = []) {

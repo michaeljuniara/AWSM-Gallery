@@ -15,6 +15,32 @@ public class PictureRepository {
     private static final RowMapper<Picture> rowMapper = (rs, rowNum) -> new Picture(rs.getInt("picture_id"),
             rs.getInt("owner_id"), rs.getString("description"));
 
+    public int uploadPicture(int ownerId, String description, List<Integer> tags) {
+        try {
+            jdbcTemplate.update("""
+                INSERT INTO pictures (owner_id, description)
+                VALUES (?, ?)
+                """, ownerId, description);
+
+            int pictureId = jdbcTemplate.query("""
+                SELECT *
+                FROM pictures
+                ORDER BY picture_id DESC LIMIT 1""", rowMapper).get(0).getPictureID();
+
+            if (tags != null) {
+                for (Integer tagId : tags) {
+                    jdbcTemplate.update("""
+                        INSERT INTO tagging (picture_id, tag_id)
+                        VALUES (?, ?)""", pictureId, tagId);
+                }
+            }
+            return pictureId;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return -1;
+        }
+    }
+
     public boolean update(int id, String description, List<Integer> tags) {
         Object[] params = new Object[tags.size() * 2 + 3];
         int i;
@@ -68,43 +94,6 @@ public class PictureRepository {
         return jdbcTemplate.query(sb.toString(), rowMapper, filter, pageSize, (page - 1) * pageSize);
     }
 
-    // public List<Picture> searchWithTags(int page, int pageSize, String filter,
-    // int sortById, List<String> tags) {
-
-
-    
-    // filter = "%" + filter + "%";
-    // Object[] params = new Object[tags.size() + 4];
-    // int i;
-    // StringBuilder sb = new StringBuilder("""
-    // SELECT DISTINCT(picture_id, owner_id, description) FROM pictures
-    // INNER JOIN tagging ON picture_id = tagging.picture_id
-    // INNER JOIN tags ON tagging.tag_id = tags.tag_id
-    // WHERE description ILIKE ?""");
-    // params[0] = filter;
-
-    // sb.append(" AND tags.name IN (?");
-    // i = 1;
-    // for (String tag : tags) {
-    // sb.append(", ?");
-    // params[i++] = tag;
-    // }
-    // sb.append(" HAVING COUNT(DISTINCT(tags.tag_id)) = ?");
-
-    // if (sortById > 0)
-    // sb.append(" ORDER BY pictures.picture_id");
-    // else if (sortById < 0)
-    // sb.append(" ORDER BY pictures.picture_id DESC");
-
-    // sb.append(" LIMIT ? OFFSET ?");
-    // // nilai i pada saat ini = tags.size() + 1
-    // // set params[tags.size() + 2] = tags.size()
-    // params[i + 1] = i;
-    // params[i + 2] = pageSize;
-    // params[i + 3] = (page - 1) * pageSize;
-
-    // return jdbcTemplate.query(sb.toString(), rowMapper, params);
-    // }
     public List<Picture> searchWithTags(int page, int pageSize, String filter, int sortById, List<String> tags) {
         filter = "%" + filter + "%";
         Object[] params = new Object[tags.size() + 4];
