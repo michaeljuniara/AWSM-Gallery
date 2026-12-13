@@ -1,7 +1,6 @@
 package com.murban.awsm.tag;
 
 import java.util.List;
-import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -10,7 +9,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -47,9 +45,9 @@ public class TagController
     }
 
     @PostMapping("/add")
-    public String add(HttpSession session, @RequestBody Map<String, Object> body, RedirectAttributes model)
+    public String add(HttpSession session, @RequestParam(required = true) String name, RedirectAttributes model)
     {
-        if (tagService.addTag(session, (String) body.get("name")))
+        if (tagService.addTag(session, name))
             model.addFlashAttribute("success", "addition success");
         else model.addFlashAttribute("error", "addition failed");
 
@@ -57,10 +55,10 @@ public class TagController
     }
 
     @PostMapping("/delete")
-    public String delete(HttpSession session, @RequestBody Map<String, Object> body, RedirectAttributes model)
+    public String delete(HttpSession session, @RequestParam(required = true) int id, RedirectAttributes model)
     {
-        if (tagService.deleteTag(session, Integer.parseInt((String) body.get("id"))))
-            model.addFlashAttribute("success", "seletion success");
+        if (tagService.deleteTag(session, id))
+            model.addFlashAttribute("success", "deletion success");
         else model.addFlashAttribute("error", "deletion failed");
         
         return "redirect:/tags";

@@ -231,19 +231,25 @@ footer {
     }
 }
 
+
+
 .login-pop-up-container{
     display: flex;
     justify-content: center;
     background-color: var(--main-bg-color);
     border-radius: 1vw;
     background-color: white;
-    .login-pop-up-container form{
+    box-shadow: 0px 0.3rem 0.5rem 0.2rem var(--shadow-color);
+    margin: 1vw;
+    form{
+
         display: flex;
-        /* width: 50%; */
+        width: 1000%;
         flex-direction: column;
         align-self: start;
         text-align: start;
         padding: 4vh;
+
     }
 
     .bottom-side{
@@ -291,6 +297,22 @@ input{
 label{
     margin-left: 0;
 }
+
+input:user-invalid{
+    border-color: red;
+    box-shadow: 0vh 0vh 1vh 0.2vh red;
+}
+
+/* input:invalid:required{
+    border-color: red;
+
+} */
+
+input:valid{
+    border: 2px solid grey;
+
+}
+
 
 .bottom-auth-button{
     display: flex;

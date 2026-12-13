@@ -1,0 +1,8 @@
+spring.application.name=awsm
+spring.datasource.url=jdbc:postgresql://localhost:5432/awsm_gallery
+pring.datasource.username=murban
+spring.datasource.password=kangteori
+spring.datasource.hikari.maximum-pool-size=10
+spring.datasource.hikari.minimum-idle=5
+spring.datasource.hikari.idle-timeout=30000
+app.upload.dir=some path without quotes
