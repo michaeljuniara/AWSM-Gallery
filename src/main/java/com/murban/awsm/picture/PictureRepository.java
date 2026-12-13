@@ -141,6 +141,51 @@ public class PictureRepository
         return jdbcTemplate.query(sb.toString(), rowMapper, params);
     }
 
+    public int validRecordsWithoutTags(String filter)
+    {
+        filter = "%" + filter + "%";
+        Integer res;
+        try {
+            res = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM pictures WHERE description ILIKE ?",
+                Integer.class, filter
+            );
+        } catch(Exception e) {res = 0;}
+
+        return res;
+    }
+
+    public int validRecordsWithTags(String filter, List<String> tags)
+    {
+        filter = "%" + filter + "%";
+
+        StringBuilder sb = new StringBuilder("""
+            SELECT COUNT(*) FROM pictures
+            INNER JOIN tagging ON pictures.picture_id = tagging.picture_id
+            INNER JOIN tags ON tagging.tag_id = tags.tag_id
+            WHERE pictures.description ILIKE ?
+            AND tags.name IN ("""
+        );
+        int i = 1;
+        Object[] params = new Object[tags.size() + 1];
+        params[0] = filter;
+        for (String s : tags)
+        {
+            sb.append(", " + s);
+            params[i++] = s;
+        }
+        sb.append(")");
+
+        Integer res;
+        try {
+            res = jdbcTemplate.queryForObject(
+                sb.toString(), Integer.class, filter
+            );
+        } catch(Exception e) {res = 0;}
+
+        return res;
+    }
+
     public boolean deletePicture(int id)
     {
         try {

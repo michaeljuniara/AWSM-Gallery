@@ -30,6 +30,8 @@ public class PictureController
     @Autowired
     private TagRepository tagRepo;
 
+    private static final int pageSize = 10;
+
     private boolean canModify(HttpSession session, int pictureId)
     {
         Integer userId = (Integer) session.getAttribute("user_id");
@@ -45,7 +47,6 @@ public class PictureController
     @GetMapping("/pictures")
     public String pictures(
         @RequestParam(defaultValue = "1") int page,
-        @RequestParam(defaultValue = "10") int pageSize,
         @RequestParam(defaultValue = "") String filter,
         @RequestParam(defaultValue = "0") int sortById,
         @RequestParam(required = false) List<String> tags,
