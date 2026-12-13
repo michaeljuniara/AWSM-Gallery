@@ -1,0 +1,42 @@
+:root{
+    --main-bg-color: rgb(255, 245, 246);
+    --shadow-color: rgb(182, 204, 212);
+    --brand-font:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+*{
+    font-family: var(--brand-font);
+}
+
+h1{
+    font-size:4rem;
+    top: 30vh;
+    margin: 0;
+}
+
+h2{
+    font-weight: normal;
+}
+
+main{
+    position: relative;
+    top: 20vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    flex-direction: column;
+}
+
+button{
+    margin-top: 6vh;
+    /* background default warna biru*/
+    background-color: rgb(3, 112, 255);
+    border-radius: 0.87vw;
+    font-size: large;
+    max-width: fit-content;
+    padding: 2vw;
+    color: white;
+    font-weight: bold;
+    border-style: none;
+}

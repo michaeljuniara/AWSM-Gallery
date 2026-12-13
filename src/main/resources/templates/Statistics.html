@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" th:src="@{https://cdn.jsdelivr.net/npm/chart.js}" defer></script>
+    <script src="../static/js/AdminStats.js" th:src="@{/js/AdminStats.js}" defer></script>
+
+    <title>Beranda</title>
+</head>
+<body>
+    <th:block th:insert="~{Header :: header}"></th:block>
+    <main>
+        <h2>Jumlah Gambar/Tag</h2>
+        <div class="stats-container">
+            
+            <div style="width: 50vw;">
+                <canvas id="bar-chart"></canvas>
+            </div>
+            
+            <div style="width: 20vw;">
+                <canvas id="donut-chart"></canvas>
+            </div>
+        </div>
+
+
+
+</body>
+</html>
