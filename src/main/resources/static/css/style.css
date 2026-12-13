@@ -244,11 +244,12 @@ footer {
     form{
 
         display: flex;
-        width: 1000%;
+        width: 100%;
         flex-direction: column;
         align-self: start;
         text-align: start;
         padding: 4vh;
+        margin:3vh;
 
     }
 
@@ -290,7 +291,8 @@ footer {
 input{
     padding: 1vh;
     border-radius: 1vh;
-    margin: 0;
+    margin: 1vh;
+    margin-left: 0;
     border-style: solid;
 }
 
