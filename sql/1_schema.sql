@@ -23,7 +23,7 @@ CREATE TABLE tags (
 CREATE TABLE pictures (
     picture_id SERIAL PRIMARY KEY,
     owner_id INT REFERENCES users(user_id) NOT NULL,
-    description TEXT NOT NULL
+    description varchar(120)
 );
 
 CREATE TABLE tagging (
