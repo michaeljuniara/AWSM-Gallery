@@ -48,17 +48,6 @@ body{
     color: white;
 }
 
-.green-button{
-    /* background default warna biru*/
-    background-color: rgb(0, 177, 15);
-    border-radius: 0.87vw;
-    max-width: fit-content;
-    padding: 0.67vw;
-    color: white;
-    font-size: x-large;
-    padding: 1vw;
-}
-
 button{
     /* background default warna biru*/
     background-color: rgb(3, 112, 255);
@@ -68,24 +57,21 @@ button{
     color: white;
 }
 
+.green-button{
+    background-color: rgb(0, 177, 15);
+}
+
 .red-button{
-    /* background default warna biru*/
     background-color: rgb(223, 38, 38);
-    border-radius: 0.87vw;
-    max-width: fit-content;
-    padding: 0.67vw;
-    color: white;
-    font-size: x-large;
-    padding: 1vw;
 }
 
 /* common navbar */
-header{
+header {
     margin: 0;
-    display: flex;  
+    display: flex;
     justify-content: space-between;
 
-    background-color: #00000088;
+    background-color: var(--shadow-color);
     padding: 10px;
 }
 
@@ -192,9 +178,8 @@ table.tag-table{
     border-radius: 2vh;
 }
 
-footer{
+footer {
     justify-self: center;
-    position: sticky;
 }
 
 .image-pop-up-container{
@@ -334,6 +319,7 @@ main {
 .search-tools {
     display: grid;
     grid-template-columns: auto 1fr 300px;
+    font-weight: bold;
 
     > * {
         margin: 10px;
@@ -358,6 +344,7 @@ main {
         text-align: center;
         max-width: 95px;
         min-width: 95px;
+        font-weight: bold;
     }
 
     /* middle side */

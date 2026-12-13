@@ -1,0 +1,17 @@
+<footer th:fragment="footer">
+    <a th:if="${page gt 1}" th:href="@{/{domain}(domain=${domain}, page=${page} - 1, filter=${filter},
+        tags=${tags}, sortByIndex=${sortByIndex}, sortBy=${sortBy}, asc=${asc})}">
+        <button>&laquo;</button>
+    </a>
+
+    <a th:each="i : ${#numbers.sequence(page - 3 gt 1 ? page - 3 : 1, page + 3 lt pageCount ? page + 3 : pageCount)}"
+        th:href="@{/{domain}(domain=${domain}, page=${i}, filter=${filter}, tags=${tags},
+        sortByIndex=${sortByIndex}, sortBy=${sortBy}, asc=${asc})}">
+        <button th:text="${i}" th:class="${i == page} ? 'green-button' : null"></button>
+    </a>
+
+    <a th:if="${page lt pageCount}" th:href="@{/{domain}(domain=${domain}, page=${page + 1},
+        filter=${filter}, tags=${tags}, sortByIndex=${sortByIndex}, sortBy=${sortBy}, asc=${asc})}">
+        <button>&raquo;</button>
+    </a>
+</footer>
