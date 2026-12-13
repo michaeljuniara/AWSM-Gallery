@@ -8,7 +8,6 @@
     <title>Users</title>
 </head>
 <body>
-    <label th:text="${pageSize + ' ' + pageCount}"></label>
     <th:block th:insert="~{Header :: header}"></th:block>
     <form class="search-tools">
         <span>
@@ -44,7 +43,7 @@
                         <th>id</th>
                         <th>username</th>
                         <th>nama lengkap</th>
-                        <th>action</th>
+                        <th th:if="${#strings.toString(session.role) == 'admin'}">action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -52,7 +51,7 @@
                         <td th:text="${row.userID}">1</td>
                         <td th:text="${row.username}">MomentCapturer</td>
                         <td th:text="${row.fullname}">Jonathan Doe</td>
-                        <td th:id="${#strings.toString(session.role) == 'admin'}">
+                        <td th:if="${#strings.toString(session.role) == 'admin'}">
                             <form method="POST" th:action="@{/users/delete}">
                                 <input type="hidden" name="id" th:value="${row.userID}">
                                 <button type="submit" class="red-button">Delete</button>
