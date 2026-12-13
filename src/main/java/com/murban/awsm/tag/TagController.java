@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import jakarta.servlet.http.HttpSession;
-
 import com.murban.awsm.user.Role;
+
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 @RequestMapping("/tags")
