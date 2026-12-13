@@ -3,22 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-    <title>Masuk atau Daftar</title>
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
+    <script src="../static/js/Auth.js" th:src="@{/js/Auth.js}" defer></script>
+    <title>Sign Up or Log In</title>
 </head>
 <body>
     <div class="main-div">
         <div class="login-pop-up-container">
             <form id="register-form">
                 <h1>Register</h1>
-                Daftar terlebih dahulu
+                Create an Account
                 <label for="email">E-mail</label>
                 <input type="email" name="email" required maxlength="255">
                 <label for="password">Password</label>
                 <input type="password" name="password" required minlength="5" maxlength="255">
                 <label for="username">Username</label>
                 <input name="username" required minlength="5" maxlength="255">
-                <label for="fullname" >Nama Lengkap</label>
+                <label for="fullname" >Full Name</label>
                 <input name="fullname" required maxlength="255">
                 <button type="submit" id="register-button" class="green-button bottom-auth-button">Register</button>
             </form>
@@ -27,8 +28,8 @@
         </div>
         <div class="login-pop-up-container">
             <form id="login-form" method="POST" th:action="@{/auth/login}">
-                <h1>Login</h1>
-                Silahkan isi kredensial anda
+                <h1>Log In</h1>
+                Enter your credentials
                 <label for="email" >E-mail</label>
                 <input type="email" name="email" required>
                 <label for="password">Password</label>

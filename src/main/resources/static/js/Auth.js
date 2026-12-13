@@ -11,12 +11,14 @@ const loginDOMPrefix = "#login-form ";
 const lEmail = document.querySelector(loginDOMPrefix+"input[name=email]");
 const lPassword = document.querySelector(loginDOMPrefix+"input[name=password]");
 
+console.log(rPassword);
+// rEmail.style = "background-color=red;";
 function checkEmail(emailDOM){
     if (emailDOM.validity.valueMissing) {
-        emailDOM.setCustomValidity("E-mail mohon diisi.");
+        emailDOM.setCustomValidity("Please fill in your chosen e-mail.");
     }
     else if (emailDOM.validity.typeMismatch) {
-        emailDOM.setCustomValidity("Mohon isi alamat e-mail yang valid");
+        emailDOM.setCustomValidity("Please fill in a valid e-mail.");
     }else {
         emailDOM.setCustomValidity("");
     }
@@ -24,10 +26,10 @@ function checkEmail(emailDOM){
 
 function checkPassword(passwordDOM){
     if (passwordDOM.validity.valueMissing) {
-        passwordDOM.setCustomValidity("Password mohon diisi.");
+        passwordDOM.setCustomValidity("Please fill in a password.");
     }
     else if (passwordDOM.validity.tooShort) {
-        passwordDOM.setCustomValidity("Password kurang panjang. Pilih password yang lebih panjang.");
+        passwordDOM.setCustomValidity("Password is too short. Pick a longer password.");
     }else {
         passwordDOM.setCustomValidity("");
     }
@@ -35,10 +37,10 @@ function checkPassword(passwordDOM){
 
 function checkUsername(usernameDOM){
     if (usernameDOM.validity.valueMissing) {
-        usernameDOM.setCustomValidity("Username mohon diisi.");
+        usernameDOM.setCustomValidity("Please fill in a username.");
     }
     else if (usernameDOM.validity.tooShort) {
-        usernameDOM.setCustomValidity("Username terlalu pendek. Pilih username yang lebih panjang.");
+        usernameDOM.setCustomValidity("Username is too short. Pick a longer username.");
     }else {
         usernameDOM.setCustomValidity("");
     }
@@ -46,7 +48,7 @@ function checkUsername(usernameDOM){
 
 function checkFullname(fullnameDOM){
     if (fullnameDOM.validity.valueMissing) {
-        fullnameDOM.setCustomValidity("Nama lengkap mohon diisi.");
+        fullnameDOM.setCustomValidity("Please fill in your full name.");
     }else {
         fullnameDOM.setCustomValidity("");
     }

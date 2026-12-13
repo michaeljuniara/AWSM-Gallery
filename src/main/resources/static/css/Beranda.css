@@ -8,13 +8,16 @@
     font-family: var(--brand-font);
 }
 
-h1{
+#title{
     font-size:4rem;
     top: 30vh;
-    margin: 0;
+    margin: 0px;
+    font-weight: bold;
+    padding: 0px;
 }
 
 h2{
+    margin: 0;
     font-weight: normal;
 }
 
@@ -39,4 +42,12 @@ button{
     color: white;
     font-weight: bold;
     border-style: none;
+}
+
+
+#about-us{
+    display: block;
+    width: 90vw;
+    position: relative;
+    margin-top: 15vh;
 }
