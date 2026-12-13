@@ -39,7 +39,7 @@
         <div>
             <article th:each="pic : ${pictures}" style="width: 100px; height: 100px;">
                 <a href="javascript:void(0)" th:onclick="openPopup([[${pic.pictureID}]], [[${pic.description}]])">
-                    <img th:src="@{/pictures/image/{id}(id=${pic.pictureID})}" th:alt="${pic.description}">
+                    <img th:src="@{images/{picID}(picID=${pic.pictureID})}" th:alt="${pic.description}">
                 </a>
             </article>
         </div>

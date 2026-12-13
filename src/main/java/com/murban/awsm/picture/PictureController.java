@@ -74,7 +74,7 @@ public class PictureController {
         int pictureId = pictureRepo.uploadPicture(ownerId, description, tags);
         if (pictureId != -1) {
             try {
-                File folder = new File("uploads").getAbsoluteFile();
+                File folder = new File("images").getAbsoluteFile();
                 folder.mkdirs();
                 file.transferTo(new File(folder, pictureId + ""));
             } catch (Exception e) {
