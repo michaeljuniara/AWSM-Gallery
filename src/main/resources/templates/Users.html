@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/css/users.css}">
-    <title>Beranda</title>
+    <title>Users</title>
 </head>
 <body>
     <th:block th:insert="~{Header :: header}"></th:block> 
@@ -42,6 +42,6 @@
         </div>
     </main>
 
-    <th:block th:insert="~{Footer :: footer}"></th:block>
+    <th:block th:insert="~{Footer :: footer}" th:with="domain='users'"></th:block>
 </body>
 </html>
