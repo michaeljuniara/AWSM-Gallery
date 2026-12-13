@@ -83,6 +83,20 @@ public class UserRepository
         return jdbcTemplate.query(sb.toString(), rowMapper, filter, filter, pageSize, (page - 1) * pageSize);
     }
 
+    public int validRecords(String filter)
+    {
+        filter = "%" + filter + "%";
+        Integer res;
+        try {
+            res = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM users WHERE username ILIKE ? OR fullname ILIKE ?",
+                Integer.class, filter
+            );
+        } catch(Exception e) {res = 0;}
+
+        return res;
+    }
+
     public boolean deleteUser(int id)
     {
         try

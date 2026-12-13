@@ -155,12 +155,25 @@ table {
     }
 }
 
-table.tag-table{
+table.tag-table {
     th:nth-child(3) {
         width: 100px;
     }
 
     td:nth-child(3) {
+        > form {
+            display: flex;
+            justify-content: center;
+        }
+    }
+}
+
+table.user-table {
+    th:nth-child(4) {
+        width: 100px;
+    }
+
+    td:nth-child(4) {
         > form {
             display: flex;
             justify-content: center;
